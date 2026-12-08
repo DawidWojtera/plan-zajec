@@ -1,0 +1,52 @@
+{
+  "profile": [
+    {
+      "id": "krym-2st-n-2026",
+      "kierunek": "Kryminologia",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "stopien": "Studia II stopnia",
+      "tryb": "niestacjonarne",
+      "rocznik": "I rok (2026/2027)",
+      "grupyWspolne": ["F_C"],
+      "grupyDziekanskie": [
+        { "kod": "F-1", "wzorzec": "F 1" },
+        { "kod": "F-2", "wzorzec": "F 2" },
+        { "kod": "F-3", "wzorzec": "F 3" },
+        { "kod": "F-4", "wzorzec": "F 4" }
+      ],
+      "grupyJezykowe": [
+        { "kod": "ANG1", "lektor": "Aleksandra Lewicka" },
+        { "kod": "ANG2", "lektor": "Agnieszka Andrzejczyk" },
+        { "kod": "ANG3", "lektor": "Monika Rożek" },
+        { "kod": "ANG4", "lektor": "Tomasz Mazur" },
+        { "kod": "NIEM1", "lektor": "Karolina Siejbik" },
+        { "kod": "NIEM2", "lektor": "Joanna Kempa" }
+      ],
+      "idGrupa": [
+        25184, 25180, 25181, 25182, 25183, 25185, 23813, 23814, 23815, 23816,
+        23817, 23818, 16705, 25050, 25046, 25047, 25048, 25049, 17681, 19970,
+        23722, 25051, 25212, 18693, 21218, 22442, 25295, 25296, 25297, 25298,
+        25299, 25300
+      ]
+    },
+    {
+      "id": "bw-1st-s-2026",
+      "kierunek": "Bezpieczeństwo wewnętrzne",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "stopien": "Studia I stopnia",
+      "tryb": "stacjonarne",
+      "rocznik": "I rok (2026/2027)",
+      "grupyWspolne": ["A_C"],
+      "grupyDziekanskie": [
+        { "kod": "A-1", "wzorzec": "A 1" },
+        { "kod": "A-2", "wzorzec": "A 2" }
+      ],
+      "grupyJezykowe": [
+        { "kod": "ANG1", "lektor": "" },
+        { "kod": "ANG2", "lektor": "" },
+        { "kod": "NIEM1", "lektor": "" }
+      ],
+      "idGrupa": []
+    }
+  ]
+}
