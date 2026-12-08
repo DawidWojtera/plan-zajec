@@ -281,9 +281,23 @@
 
   function renderStart(classes, zjazdy) {
     const todayIso = getLocalIso();
+    const isZjazdToday = zjazdy.some(z => z.dates.includes(todayIso));
+
     let idx = zjazdy.findIndex(z => z.dates[z.dates.length - 1] >= todayIso);
     if (idx === -1) idx = zjazdy.length - 1;
     const z = zjazdy[idx];
+
+    const liveAndCanteenHtml = isZjazdToday ? `
+      <div class="section-title">Co mam teraz i co potem?</div>
+      <div id="live-status-widget">${buildLiveHtml(classes)}</div>
+      <div class="section-title">Stołówka</div>
+      <div class="card canteen-card">
+        <div style="font-weight:800;font-size:16px;">Obiad</div>
+        <div style="font-size:13px;opacity:.85;">Dzisiaj · 13:00–14:30</div>
+        <div id="canteen-widget">${buildCanteenHtml()}</div>
+      </div>
+    ` : "";
+
     const zHtml = z ? `
       <div class="section-title">Twój kolejny zjazd</div>
       <div class="card zjazd-banner">
@@ -297,10 +311,7 @@
 
     return `
       <div class="card faculty-card"><div class="crest">🛡️</div><div><div style="font-weight:800;font-size:15px;">Wydział Bezpieczeństwa i Nauk Prawnych</div><div class="lesson-meta">Kierunek: kryminologia · Studia niestacjonarne II stopnia · 2026/2027</div></div></div>
-      <div class="section-title">Co mam teraz i co potem?</div>
-      <div id="live-status-widget">${buildLiveHtml(classes)}</div>
-      <div class="section-title">Stołówka</div>
-      <div class="card canteen-card"><div style="font-weight:800;font-size:16px;">Obiad</div><div style="font-size:13px;opacity:.85;">Dzisiaj · 13:00–14:30</div><div id="canteen-widget">${buildCanteenHtml()}</div></div>
+      ${liveAndCanteenHtml}
       ${zHtml}`;
   }
 
