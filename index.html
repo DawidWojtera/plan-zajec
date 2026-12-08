@@ -15,6 +15,7 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --track: #e2e8f0;
       --success: #16a34a;
       --warning: #d97706;
       --warning-bg: #fef3c7;
@@ -33,6 +34,7 @@
       --text: #f1f5f9;
       --muted: #94a3b8;
       --border: #26334d;
+      --track: #26334d;
       --warning-bg: #451a03;
       --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
@@ -95,14 +97,52 @@
     }
     .section-title { font-size: 18px; font-weight: 800; margin: 18px 0 10px; }
 
-    /* Status Now / Next */
+    /* Live Status & Progress Bar */
     .status-box {
-      background: var(--surface-soft); border-radius: 12px; padding: 12px 14px;
-      border-left: 4px solid var(--primary); margin-top: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px 16px;
+      border-left: 5px solid var(--primary); box-shadow: var(--shadow);
+    }
+    .status-box.break-mode { border-left-color: var(--warning); }
+    .status-box.done-mode { border-left-color: var(--success); }
+
+    .status-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; gap: 8px;
     }
     .status-tag {
-      font-size: 11px; font-weight: 700; text-transform: uppercase;
-      color: var(--primary); letter-spacing: 0.4px; margin-bottom: 4px;
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      color: var(--primary); letter-spacing: 0.5px;
+    }
+    .status-box.break-mode .status-tag { color: var(--warning); }
+    .status-box.done-mode .status-tag { color: var(--success); }
+
+    .status-timer {
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-main-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+
+    .progress-wrap { margin-top: 12px; }
+    .progress-track {
+      width: 100%; height: 10px; background: var(--track);
+      border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--primary); border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+    .status-box.break-mode .progress-fill { background: var(--warning); }
+    .status-box.done-mode .progress-fill { background: var(--success); }
+
+    .progress-labels {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      margin-top: 5px; font-variant-numeric: tabular-nums;
+    }
+    .next-up-box {
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 13px;
     }
 
     /* Canteen */
@@ -110,7 +150,7 @@
       background: linear-gradient(135deg, #14213d 0%, #1e3a8a 100%);
       color: #fff; border: none;
     }
-    .countdown { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .countdown { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 6px; }
 
     /* Zjazd Banner */
     .zjazd-banner {
@@ -296,7 +336,6 @@
     { name: "Mariusz Wiatr", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "Nie podano", hours: "Do uzgodnienia", email: "m.wiatr@apol.edu.pl", phone: "" }
   ];
 
-  // Dane awaryjne (zastępowane automatycznie przez plan.json po aktualizacji)
   const FALLBACK_PLAN = [
     { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "08:00", do: "09:40", przedmiot: "Język niemiecki (I/II)", typ: "Językowe", godziny: 2, dydaktyk: "Karolina Siejbik", sala: "Biblioteka/147", status: "" },
     { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "09:50", do: "12:25", przedmiot: "Infrastruktura krytyczna państwa", typ: "Wykład", godziny: 3, dydaktyk: "dr hab. Agata Tyburska", sala: "11/AULA-A", status: "" },
@@ -337,351 +376,8 @@
 
     if (!localStorage.getItem("sk_lang")) openLangModal();
     render();
-    setInterval(() => { if (currentTab === "start") render(); }, 30000);
+    setInterval(updateLiveTick, 1000);
   }
 
   function updateLangButton() {
-    document.getElementById("btn-lang").textContent = `${selectedLang} · Zmień grupę`;
-  }
-
-  function openLangModal() {
-    const list = document.getElementById("lang-list");
-    list.innerHTML = LANG_GROUPS.map(g => `
-      <button class="lang-option ${g.code === selectedLang ? 'selected' : ''}" onclick="selectLang('${g.code}')">
-        <div class="lang-code">${g.code}</div>
-        <div style="font-size:14px; font-weight:600;">${g.teacher}</div>
-        ${g.code === selectedLang ? '<div style="font-size:11px; color:var(--primary); margin-top:2px;">Aktualnie wybrana</div>' : ''}
-      </button>
-    `).join("");
-    document.getElementById("lang-modal").classList.add("open");
-  }
-
-  function selectLang(code) {
-    selectedLang = code;
-    localStorage.setItem("sk_lang", code);
-    updateLangButton();
-    document.getElementById("lang-modal").classList.remove("open");
-    render();
-  }
-
-  function toggleDark() {
-    document.body.classList.toggle("dark");
-    localStorage.setItem("sk_dark", document.body.classList.contains("dark") ? "1" : "0");
-  }
-
-  function getFilteredClasses() {
-    const langObj = LANG_GROUPS.find(g => g.code === selectedLang);
-    const teacher = langObj ? langObj.teacher : "";
-
-    return allClasses.filter(c => {
-      const g = (c.grupa || "").toUpperCase();
-      const isLang = (c.typ || "").toLowerCase().includes("język") || (c.przedmiot || "").toLowerCase().startsWith("język ");
-      if (isLang) {
-        return (teacher && (c.dydaktyk || "").includes(teacher)) || g.includes(selectedLang);
-      }
-      return g.includes("F_C") || g.includes("F 4") || g.includes("F_4");
-    });
-  }
-
-  function groupIntoZjazdy(classes) {
-    const sorted = [...classes].sort((a, b) => (a.data + a.od).localeCompare(b.data + b.od));
-    const zjazdy = [];
-    for (const item of sorted) {
-      const last = zjazdy[zjazdy.length - 1];
-      if (!last) {
-        zjazdy.push({ dates: [item.data], items: [item] });
-        continue;
-      }
-      const prevDate = new Date(last.dates[last.dates.length - 1]);
-      const currDate = new Date(item.data);
-      const diffDays = (currDate - prevDate) / (1000 * 60 * 60 * 24);
-      if (diffDays <= 2) {
-        if (!last.dates.includes(item.data)) last.dates.push(item.data);
-        last.items.push(item);
-      } else {
-        zjazdy.push({ dates: [item.data], items: [item] });
-      }
-    }
-    return zjazdy;
-  }
-
-  function formatShortDate(iso) {
-    const [, m, d] = iso.split("-");
-    return `${d}.${m}`;
-  }
-
-  function formatDayLabel(iso) {
-    const date = new Date(iso + "T12:00:00");
-    const days = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
-    const months = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
-    return { day: days[date.getDay()], full: `${date.getDate()} ${months[date.getMonth()]}` };
-  }
-
-  function renderLessonCard(c) {
-    const isSub = c.status === "zastępstwo";
-    return `
-      <div class="lesson-row">
-        <div class="time-col">${c.od}<span>${c.do}</span></div>
-        <div class="lesson-card ${isSub ? 'sub' : ''}">
-          <div class="lesson-type">
-            <span>${c.typ || 'ZAJĘCIA'}</span>
-            ${isSub ? '<span class="sub-pill">ZASTĘPSTWO</span>' : ''}
-          </div>
-          <div class="lesson-title">${c.przedmiot}</div>
-          <div class="lesson-meta">${c.godziny} godz. dyd. · ${c.dydaktyk}</div>
-          <div class="lesson-footer">
-            <span>Sala · ${c.sala}</span>
-            <span style="color:var(--muted)">${c.grupa}</span>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderStart(classes, zjazdy) {
-    const now = new Date();
-    const todayIso = now.toISOString().slice(0, 10);
-    const nowMins = now.getHours() * 60 + now.getMinutes();
-
-    const todayClasses = classes.filter(c => c.data === todayIso);
-    let nowHtml = `<div class="status-box"><div class="status-tag">Teraz</div><strong>Brak zajęć w tym momencie</strong><div class="lesson-meta">Sprawdź harmonogram kolejnego zjazdu poniżej.</div></div>`;
-
-    if (todayClasses.length) {
-      const current = todayClasses.find(c => {
-        const [h1, m1] = c.od.split(":").map(Number);
-        const [h2, m2] = c.do.split(":").map(Number);
-        return nowMins >= h1 * 60 + m1 && nowMins < h2 * 60 + m2;
-      });
-      const next = todayClasses.find(c => {
-        const [h1, m1] = c.od.split(":").map(Number);
-        return h1 * 60 + m1 > nowMins;
-      });
-
-      if (current) {
-        nowHtml = `<div class="status-box"><div class="status-tag">Trwają zajęcia</div><strong>${current.przedmiot}</strong><div class="lesson-meta">Do ${current.do} · Sala ${current.sala}</div></div>`;
-      } else if (next) {
-        const [h1, m1] = next.od.split(":").map(Number);
-        const diff = (h1 * 60 + m1) - nowMins;
-        nowHtml = `<div class="status-box"><div class="status-tag">Przerwa / Okienko</div><strong>Za ${diff} min: ${next.przedmiot}</strong><div class="lesson-meta">${next.od}–${next.do} · Sala ${next.sala}</div></div>`;
-      }
-    }
-
-    // Stołówka 13:00 - 14:30
-    let canteenText = "Wydawanie w dni zjazdowe: 13:00–14:30";
-    if (nowMins >= 13 * 60 && nowMins < 14 * 60 + 30) {
-      const left = (14 * 60 + 30) - nowMins;
-      canteenText = `Wydawanie trwa · do końca ${left} min`;
-    }
-
-    // Wybierz bieżący lub najbliższy zjazd
-    let activeIdx = zjazdy.findIndex(z => z.dates[z.dates.length - 1] >= todayIso);
-    if (activeIdx === -1) activeIdx = zjazdy.length - 1;
-    const zjazd = zjazdy[activeIdx];
-
-    let zjazdHtml = "";
-    if (zjazd) {
-      const startD = formatShortDate(zjazd.dates[0]);
-      const endD = formatShortDate(zjazd.dates[zjazd.dates.length - 1]);
-      const isOngoing = zjazd.dates.includes(todayIso);
-      const byDay = zjazd.dates.map(d => {
-        const lbl = formatDayLabel(d);
-        const dayItems = zjazd.items.filter(i => i.data === d);
-        return `
-          <div class="day-header"><span>${lbl.day}</span><span class="date-chip">${lbl.full}</span></div>
-          ${dayItems.map(renderLessonCard).join("")}
-        `;
-      }).join("");
-
-      zjazdHtml = `
-        <div class="section-title">Twój kolejny zjazd</div>
-        <div class="card zjazd-banner">
-          <span class="badge-live">${isOngoing ? 'W TRAKCIE' : 'NADCHODZĄCY'}</span>
-          <div style="font-size:11px; opacity:0.85; font-weight:700;">ZJAZD ${activeIdx + 1} Z ${zjazdy.length}</div>
-          <div style="font-size:22px; font-weight:800; margin:4px 0;">${startD} – ${endD}</div>
-          <div style="font-size:12px; opacity:0.9;">${zjazd.items.length} wpisów w planie</div>
-        </div>
-        ${byDay}
-      `;
-    }
-
-    return `
-      <div class="card faculty-card">
-        <div class="crest">🛡️</div>
-        <div>
-          <div style="font-weight:800; font-size:15px;">Wydział Bezpieczeństwa i Nauk Prawnych</div>
-          <div class="lesson-meta">Kierunek: kryminologia · Studia niestacjonarne II stopnia<br>Rok akademicki 2026/2027</div>
-        </div>
-      </div>
-      <div class="section-title">Co mam teraz i co potem?</div>
-      ${nowHtml}
-      <div class="section-title">Stołówka</div>
-      <div class="card canteen-card">
-        <div style="font-weight:800; font-size:16px;">Obiad</div>
-        <div style="font-size:13px; opacity:0.85;">13:00–14:30</div>
-        <div class="countdown" style="font-size:16px; margin-top:8px;">${canteenText}</div>
-      </div>
-      ${zjazdHtml}
-    `;
-  }
-
-  function renderPlan(classes, zjazdy) {
-    const idx = selectedZjazdIndex !== null ? selectedZjazdIndex : 0;
-    const options = zjazdy.map((z, i) => `
-      <option value="${i}" ${i === idx ? 'selected' : ''}>
-        Zjazd ${String(i + 1).padStart(2, "0")} (${formatShortDate(z.dates[0])}–${formatShortDate(z.dates[z.dates.length - 1])})
-      </option>
-    `).join("");
-
-    const zjazd = zjazdy[idx];
-    if (!zjazd) return `<div class="card">Brak zajęć do wyświetlenia.</div>`;
-
-    const daysHtml = zjazd.dates.map(d => {
-      const lbl = formatDayLabel(d);
-      return `
-        <div class="day-header"><span>${lbl.day}</span><span class="date-chip">${lbl.full}</span></div>
-        ${zjazd.items.filter(i => i.data === d).map(renderLessonCard).join("")}
-      `;
-    }).join("");
-
-    return `
-      <select class="search-input" onchange="selectedZjazdIndex = Number(this.value); render();">
-        ${options}
-      </select>
-      ${daysHtml}
-    `;
-  }
-
-  function renderZjazdy(zjazdy) {
-    const todayIso = new Date().toISOString().slice(0, 10);
-    return `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2>Twoje zjazdy</h2>
-        <span class="date-chip">${zjazdy.length} zjazdów</span>
-      </div>
-      ${zjazdy.map((z, i) => {
-        const startD = formatShortDate(z.dates[0]);
-        const endD = formatShortDate(z.dates[z.dates.length - 1]);
-        const isPast = z.dates[z.dates.length - 1] < todayIso;
-        const isNow = z.dates.includes(todayIso);
-        const statusTxt = isNow ? "W TRAKCIE" : (isPast ? "miniony" : "nadchodzący");
-        return `
-          <div class="card zjazd-item ${isNow ? 'current' : ''}" onclick="selectedZjazdIndex=${i}; switchTab('plan');">
-            <div class="zjazd-num">${String(i + 1).padStart(2, "0")}</div>
-            <div style="flex:1;">
-              <div style="font-weight:800; font-size:16px;">${startD}–${endD}</div>
-              <div class="lesson-meta">${z.dates[0].slice(0,4)} · ${z.items.length} wpisów · ${statusTxt}</div>
-            </div>
-            <div style="color:var(--muted);">↗</div>
-          </div>
-        `;
-      }).join("")}
-    `;
-  }
-
-  function renderKontakty(query = "") {
-    const q = query.toLowerCase();
-    const filtered = LECTURERS.filter(l => l.name.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q));
-    return `
-      <h2 style="margin-bottom:8px;">Wykładowcy</h2>
-      <input class="search-input" type="text" placeholder="Szukaj nazwiska lub przedmiotu..." value="${query}" oninput="renderKontaktyInPlace(this.value)" />
-      <div id="contacts-container">${buildContactsCards(filtered)}</div>
-    `;
-  }
-
-  function buildContactsCards(list) {
-    return list.map(l => `
-      <div class="card">
-        <div style="font-weight:800; font-size:16px;">${l.name}</div>
-        <div class="lesson-meta" style="margin-bottom:8px;">${l.subject}</div>
-        ${l.hours ? `
-          <div style="font-size:13px;"><strong>Gabinet:</strong> ${l.room || '—'}</div>
-          <div style="font-size:13px;"><strong>Dyżur:</strong> ${l.hours}</div>
-          <div style="font-size:13px;"><strong>E-mail:</strong> ${l.email}</div>
-          ${l.phone ? `<div style="font-size:13px;"><strong>Telefon:</strong> ${l.phone}</div>` : ''}
-          ${l.note ? `<div class="lesson-meta" style="margin-top:4px;">${l.note}</div>` : ''}
-          <div class="contact-grid">
-            ${l.email ? `<a class="btn-action btn-mail" href="mailto:${l.email}">Napisz e-mail</a>` : ''}
-            ${l.phone ? `<a class="btn-action btn-call" href="tel:${l.phone.replace(/\s+/g,'')}">Zadzwoń</a>` : ''}
-          </div>
-        ` : `<div class="lesson-meta">Brak danych w wykazie dyżurów 2026/2027.</div>`}
-      </div>
-    `).join("");
-  }
-
-  function renderKontaktyInPlace(val) {
-    const q = val.toLowerCase();
-    const filtered = LECTURERS.filter(l => l.name.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q));
-    document.getElementById("contacts-container").innerHTML = buildContactsCards(filtered);
-  }
-
-  function renderKNO() {
-    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
-    return `
-      <h2 style="margin-bottom:8px;">Praca KNO i zaliczenia</h2>
-      <div class="card">
-        ${saved.map((item, idx) => `
-          <div class="kno-row">
-            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
-              <input type="checkbox" class="kno-check" ${item.done ? 'checked' : ''} onchange="toggleKNO(${idx})" />
-              <span style="${item.done ? 'text-decoration:line-through; opacity:0.6;' : 'font-weight:600;'}">${item.title}</span>
-            </label>
-            <span class="date-chip">${item.deadline}</span>
-          </div>
-        `).join("")}
-      </div>
-    `;
-  }
-
-  function toggleKNO(idx) {
-    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
-    saved[idx].done = !saved[idx].done;
-    localStorage.setItem("sk_kno", JSON.stringify(saved));
-    render();
-  }
-
-  function exportICS() {
-    const classes = getFilteredClasses();
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Kryminologii//PL"];
-    classes.forEach((c, i) => {
-      const dtStart = c.data.replace(/-/g, "") + "T" + c.od.replace(":", "") + "00";
-      const dtEnd = c.data.replace(/-/g, "") + "T" + c.do.replace(":", "") + "00";
-      lines.push(
-        "BEGIN:VEVENT",
-        `UID:sk-${i}-${dtStart}@apol`,
-        `DTSTART:${dtStart}`,
-        `DTEND:${dtEnd}`,
-        `SUMMARY:${c.przedmiot} (${c.typ})`,
-        `LOCATION:${c.sala}`,
-        `DESCRIPTION:Prowadzący: ${c.dydaktyk}`,
-        "END:VEVENT"
-      );
-    });
-    lines.push("END:VCALENDAR");
-    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `plan-kryminologia-${selectedLang}.ics`;
-    a.click();
-  }
-
-  function switchTab(tab) {
-    currentTab = tab;
-    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-    render();
-  }
-
-  function render() {
-    const classes = getFilteredClasses();
-    const zjazdy = groupIntoZjazdy(classes);
-    const root = document.getElementById("app-content");
-    if (currentTab === "start") root.innerHTML = renderStart(classes, zjazdy);
-    else if (currentTab === "plan") root.innerHTML = renderPlan(classes, zjazdy);
-    else if (currentTab === "zjazdy") root.innerHTML = renderZjazdy(zjazdy);
-    else if (currentTab === "kontakty") root.innerHTML = renderKontakty();
-    else if (currentTab === "kno") root.innerHTML = renderKNO();
-  }
-
-  init();
-</script>
-</body>
-</html>
+    document
