@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Strefa Kryminologii — Plan i Zjazdy</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #14213d;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --danger: #dc2626;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-soft: #1b2640;
+      --navy: #0f172a;
+      --primary: #3b82f6;
+      --primary-soft: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #26334d;
+      --warning-bg: #451a03;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+    .logo-badge {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow);
+    }
+    .pill-btn:hover { border-color: var(--primary); }
+
+    /* Nav */
+    .nav-bar {
+      background: var(--navy); border-radius: 18px; padding: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      margin-bottom: 16px;
+    }
+    .nav-item {
+      background: transparent; border: none; color: #cbd5e1;
+      padding: 10px 4px; border-radius: 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer; text-align: center; line-height: 1.2;
+    }
+    .nav-item.active { background: var(--primary); color: #fff; }
+
+    /* Cards */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .faculty-card { display: flex; gap: 14px; align-items: center; }
+    .crest {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .section-title { font-size: 18px; font-weight: 800; margin: 18px 0 10px; }
+
+    /* Status Now / Next */
+    .status-box {
+      background: var(--surface-soft); border-radius: 12px; padding: 12px 14px;
+      border-left: 4px solid var(--primary); margin-top: 8px;
+    }
+    .status-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: var(--primary); letter-spacing: 0.4px; margin-bottom: 4px;
+    }
+
+    /* Canteen */
+    .canteen-card {
+      background: linear-gradient(135deg, #14213d 0%, #1e3a8a 100%);
+      color: #fff; border: none;
+    }
+    .countdown { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; }
+
+    /* Zjazd Banner */
+    .zjazd-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #fff; border: none; position: relative;
+    }
+    .badge-live {
+      position: absolute; top: 16px; right: 16px;
+      background: rgba(255,255,255,0.2); padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+
+    /* Day & Lesson rows */
+    .day-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 16px 0 8px; font-weight: 800; font-size: 16px;
+    }
+    .date-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .lesson-row {
+      display: grid; grid-template-columns: 56px 1fr; gap: 10px; margin-bottom: 10px;
+    }
+    .time-col {
+      font-size: 13px; font-weight: 800; padding-top: 14px; text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-col span { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+    .lesson-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 13px 14px; box-shadow: var(--shadow);
+    }
+    .lesson-card.sub { border-color: var(--warning); background: var(--warning-bg); }
+    .lesson-type {
+      font-size: 10px; font-weight: 800; text-transform: uppercase;
+      color: var(--primary); letter-spacing: 0.5px; margin-bottom: 4px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .sub-pill {
+      background: var(--warning); color: #fff; padding: 2px 7px; border-radius: 6px;
+    }
+    .lesson-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .lesson-meta { font-size: 12px; color: var(--muted); }
+    .lesson-footer {
+      display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px;
+      border-top: 1px solid var(--border); font-size: 12px; font-weight: 600;
+    }
+
+    /* Zjazdy list */
+    .zjazd-item {
+      display: flex; align-items: center; gap: 14px; cursor: pointer;
+      transition: transform 0.1s;
+    }
+    .zjazd-item:hover { border-color: var(--primary); }
+    .zjazd-num {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary);
+      font-weight: 800; font-size: 16px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .zjazd-item.current { border: 2px solid #ea580c; }
+    .zjazd-item.current .zjazd-num { background: #ffedd5; color: #ea580c; }
+
+    /* Contacts */
+    .search-input {
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 14px; margin-bottom: 12px;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn-action {
+      text-align: center; padding: 9px; border-radius: 10px; font-size: 13px;
+      font-weight: 700; text-decoration: none; border: 1px solid var(--border);
+    }
+    .btn-mail { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-call { background: var(--surface); color: var(--text); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      display: none; place-items: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface); border-radius: 20px; padding: 20px;
+      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+    }
+    .lang-option {
+      width: 100%; text-align: left; padding: 13px 15px; margin-bottom: 8px;
+      border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); cursor: pointer; display: block;
+    }
+    .lang-option.selected { border: 2px solid var(--primary); background: var(--primary-soft); }
+    .lang-code { font-weight: 800; color: var(--primary); font-size: 15px; }
+
+    /* KNO Checklist */
+    .kno-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid var(--border); gap: 10px;
+    }
+    .kno-row:last-child { border-bottom: none; }
+    .kno-check { width: 20px; height: 20px; accent-color: var(--success); cursor: pointer; }
+
+    .sync-bar {
+      font-size: 11px; color: var(--muted); text-align: center; margin-top: 18px;
+    }
+
+    @media print {
+      .nav-bar, .toolbar, .sync-bar, .search-input { display: none !important; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <div class="logo-badge">SK</div>
+    <h1>Strefa Kryminologii</h1>
+  </div>
+  <div class="subtitle">Studia II stopnia · 2026/2027 · Grupa F-4</div>
+
+  <div class="toolbar">
+    <button class="pill-btn" id="btn-lang" onclick="openLangModal()">NIEM1 · Zmień grupę</button>
+    <button class="pill-btn" onclick="exportICS()">📅 Zapisz do kalendarza (.ics)</button>
+    <button class="pill-btn" onclick="window.print()">🖨️ Drukuj / PDF</button>
+    <button class="pill-btn" onclick="toggleDark()" id="btn-dark">🌙</button>
+  </div>
+
+  <nav class="nav-bar">
+    <button class="nav-item active" data-tab="start" onclick="switchTab('start')">Start</button>
+    <button class="nav-item" data-tab="plan" onclick="switchTab('plan')">Plan zajęć</button>
+    <button class="nav-item" data-tab="zjazdy" onclick="switchTab('zjazdy')">Zjazdy</button>
+    <button class="nav-item" data-tab="kontakty" onclick="switchTab('kontakty')">Kontakty</button>
+    <button class="nav-item" data-tab="kno" onclick="switchTab('kno')">Praca KNO</button>
+  </nav>
+
+  <main id="app-content"></main>
+  <div class="sync-bar" id="sync-status">Ładowanie danych planu...</div>
+</div>
+
+<!-- Modal wyboru grupy językowej -->
+<div class="modal-backdrop" id="lang-modal">
+  <div class="modal">
+    <h2 style="margin-bottom:4px;">Wybierz grupę językową</h2>
+    <p class="subtitle">Otworzysz swój plan zajęć wspólnych i lektoratów.</p>
+    <div id="lang-list"></div>
+  </div>
+</div>
+
+<script>
+  const LANG_GROUPS = [
+    { code: "ANG1", teacher: "Aleksandra Lewicka" },
+    { code: "ANG2", teacher: "Agnieszka Andrzejczyk" },
+    { code: "ANG3", teacher: "Monika Rożek" },
+    { code: "ANG4", teacher: "Tomasz Mazur" },
+    { code: "NIEM1", teacher: "Karolina Siejbik" },
+    { code: "NIEM2", teacher: "Joanna Kempa" }
+  ];
+
+  const LECTURERS = [
+    { name: "Agnieszka Andrzejczyk", subject: "Język angielski (I/II)", room: "Biblioteka/328", hours: "Środa · 16:10–16:55", email: "a.andrzejczyk@apol.edu.pl", phone: "47 733 5123" },
+    { name: "Joanna Burakiewicz", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "PCAB/221", hours: "Wtorek · 16:10–17:50", email: "j.burakiewicz@apol.edu.pl", phone: "47 733 5489" },
+    { name: "Ewa Duda", subject: "Karnoprawna ochrona porządku publicznego", room: "6B/311", hours: "Poniedziałek · 16:00–16:45", email: "e.duda@apol.edu.pl", phone: "47 733 5364" },
+    { name: "dr Łukasz Foryś", subject: "Strategie rozwoju transportu", room: "2B/111", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "l.forys@apol.edu.pl", phone: "47 733 5144" },
+    { name: "Damian Gładek", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "", hours: "", email: "", phone: "" },
+    { name: "Anna Jóźwicka", subject: "Zaawansowane techniki biblioteczno-informacyjne i informatyczne", room: "", hours: "", email: "", phone: "" },
+    { name: "Grzegorz Kamiński", subject: "Strategie rozwoju transportu", room: "6B/402", hours: "Wtorek · 16:10–16:55", email: "g.kaminski@apol.edu.pl", phone: "47 733 5306" },
+    { name: "Joanna Kempa", subject: "Język niemiecki (I/II)", room: "Biblioteka/324", hours: "Poniedziałek · 16:10–16:55", email: "j.kempa@apol.edu.pl", phone: "47 733 5744" },
+    { name: "Piotr Kupis", subject: "Bezpieczeństwo publiczne", room: "2B/309", hours: "1. i 3. środa miesiąca · 16:10–17:40", email: "p.kupis@apol.edu.pl", phone: "47 733 5651" },
+    { name: "Radosław Kusiak", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "PCAB/216", hours: "Wtorek · 16:00–17:50", email: "r.kusiak@apol.edu.pl", phone: "47 733 5236", note: "W wykazie dyżurów figuruje jako „Radek Kusiak”." },
+    { name: "Aleksandra Lewicka", subject: "Język angielski (I/II)", room: "Biblioteka/312", hours: "Poniedziałek · 16:10–16:55", email: "a.lewicka@apol.edu.pl", phone: "47 733 5982" },
+    { name: "Sławomir Nosarzewski", subject: "Systemy bezpieczeństwa państwa", room: "2B/302", hours: "1. i 3. wtorek miesiąca · 16:10–17:40", email: "s.nosarzewski@apol.edu.pl", phone: "47 733 5262" },
+    { name: "dr Adam Płaczek", subject: "BHP i doskonalenie pierwszej pomocy", room: "", hours: "", email: "", phone: "" },
+    { name: "dr Andrzej Pogorzelski", subject: "Strategie rozwoju transportu", room: "6B/404", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "a.pogorzelski@apol.edu.pl", phone: "47 733 5371" },
+    { name: "Andrzej Pomierski", subject: "Infrastruktura krytyczna państwa", room: "6B/423", hours: "Czwartek · 16:10–16:55", email: "a.pomierski@apol.edu.pl", phone: "47 733 5167" },
+    { name: "dr Agnieszka Sadło-Nowak", subject: "Przestępstwa przeciwko dobrom indywidualnym · System wykonywania kar i środków karnych · Instrumenty prawa karnego", room: "", hours: "", email: "", phone: "" },
+    { name: "Sławomir Sawicki", subject: "BHP i doskonalenie pierwszej pomocy", room: "Hala sportowa/23", hours: "1. i 3. poniedziałek miesiąca · 16:00–18:00", email: "s.sawicki@apol.edu.pl", phone: "47 733 5438" },
+    { name: "Karolina Siejbik", subject: "Język niemiecki (I/II)", room: "Biblioteka/324", hours: "Środa · 16:10–16:55", email: "k.siejbik@apol.edu.pl", phone: "47 733 5735" },
+    { name: "dr Jarosław Sikora", subject: "Bezpieczeństwo publiczne", room: "6B/413", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "jaroslaw.sikora@apol.edu.pl", phone: "47 733 5397" },
+    { name: "dr Kornelia Stępień", subject: "Historia kryminologii", room: "6B/314", hours: "2. i 4. środa miesiąca · 16:10–17:55", email: "k.stepien@apol.edu.pl", phone: "47 733 5531" },
+    { name: "dr hab. Jarosław Truchan", subject: "Systemy bezpieczeństwa państwa", room: "6B/425", hours: "Do uzgodnienia", email: "j.truchan@apol.edu.pl", phone: "" },
+    { name: "dr hab. Agata Tyburska", subject: "Infrastruktura krytyczna państwa", room: "6B/425", hours: "Do uzgodnienia", email: "a.tyburska@apol.edu.pl", phone: "664 909 506" },
+    { name: "Mariusz Wiatr", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "Nie podano", hours: "Do uzgodnienia", email: "m.wiatr@apol.edu.pl", phone: "" }
+  ];
+
+  // Dane awaryjne (zastępowane automatycznie przez plan.json po aktualizacji)
+  const FALLBACK_PLAN = [
+    { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "08:00", do: "09:40", przedmiot: "Język niemiecki (I/II)", typ: "Językowe", godziny: 2, dydaktyk: "Karolina Siejbik", sala: "Biblioteka/147", status: "" },
+    { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "09:50", do: "12:25", przedmiot: "Infrastruktura krytyczna państwa", typ: "Wykład", godziny: 3, dydaktyk: "dr hab. Agata Tyburska", sala: "11/AULA-A", status: "" },
+    { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "13:30", do: "15:05", przedmiot: "Infrastruktura krytyczna państwa", typ: "Wykład", godziny: 2, dydaktyk: "dr hab. Agata Tyburska", sala: "11/AULA-A", status: "" },
+    { grupa: "szkpc 2026 II F_C", data: "2026-12-05", od: "15:15", do: "17:50", przedmiot: "Organizacja i funkcjonowanie służb zwalczających przestępczość", typ: "Wykład", godziny: 3, dydaktyk: "Mariusz Wiatr", sala: "11/AULA-A", status: "" },
+    { grupa: "szkp 2026 II_F 4", data: "2026-12-06", od: "08:00", do: "11:30", przedmiot: "Infrastruktura krytyczna państwa", typ: "Ćwiczenia", godziny: 4, dydaktyk: "Andrzej Pomierski", sala: "2B/301", status: "" },
+    { grupa: "szkp 2026 II_F 4", data: "2026-12-06", od: "11:40", do: "13:20", przedmiot: "Organizacja i funkcjonowanie służb zwalczających przestępczość", typ: "Ćwiczenia", godziny: 2, dydaktyk: "Mariusz Wiatr", sala: "PCA-B/103", status: "" },
+    { grupa: "szkp 2026 II_F 4", data: "2026-12-06", od: "14:20", do: "16:00", przedmiot: "Bezpieczeństwo publiczne", typ: "Ćwiczenia", godziny: 2, dydaktyk: "Piotr Kupis", sala: "2B/308", status: "" },
+    { grupa: "szkpc 2026 II F_C", data: "2026-12-06", od: "18:00", do: "19:40", przedmiot: "Język niemiecki (I/II)", typ: "Językowe - KNO", godziny: 2, dydaktyk: "Karolina Siejbik", sala: "KNO / Online", status: "" }
+  ];
+
+  const DEFAULT_KNO = [
+    { id: "kno1", title: "Historia Kryminologii — Referat", deadline: "16.12.2026", done: false },
+    { id: "kno2", title: "Przestępstwa przeciwko dobrom indywidualnym — Referat", deadline: "15.01.2027", done: false },
+    { id: "kno3", title: "Organizacja i funkcjonowanie służb (ABW / AW) — Prezentacja", deadline: "16.01.2027", done: true }
+  ];
+
+  let allClasses = [];
+  let selectedLang = localStorage.getItem("sk_lang") || "NIEM1";
+  let currentTab = "start";
+  let selectedZjazdIndex = null;
+
+  async function init() {
+    if (localStorage.getItem("sk_dark") === "1") document.body.classList.add("dark");
+    updateLangButton();
+
+    try {
+      const res = await fetch("./plan.json?t=" + Date.now());
+      if (!res.ok) throw new Error("Brak plan.json");
+      const data = await res.json();
+      allClasses = data.zajecia || [];
+      const dt = new Date(data.updatedAt).toLocaleString("pl-PL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+      document.getElementById("sync-status").textContent = `Dane z Wirtualnej Uczelni · Ostatnia synchronizacja: ${dt} (${allClasses.length} wpisów)`;
+    } catch (e) {
+      allClasses = FALLBACK_PLAN;
+      document.getElementById("sync-status").textContent = "Tryb podglądu (wrzuć plan.json do repozytorium, aby załadować pełny semestr)";
+    }
+
+    if (!localStorage.getItem("sk_lang")) openLangModal();
+    render();
+    setInterval(() => { if (currentTab === "start") render(); }, 30000);
+  }
+
+  function updateLangButton() {
+    document.getElementById("btn-lang").textContent = `${selectedLang} · Zmień grupę`;
+  }
+
+  function openLangModal() {
+    const list = document.getElementById("lang-list");
+    list.innerHTML = LANG_GROUPS.map(g => `
+      <button class="lang-option ${g.code === selectedLang ? 'selected' : ''}" onclick="selectLang('${g.code}')">
+        <div class="lang-code">${g.code}</div>
+        <div style="font-size:14px; font-weight:600;">${g.teacher}</div>
+        ${g.code === selectedLang ? '<div style="font-size:11px; color:var(--primary); margin-top:2px;">Aktualnie wybrana</div>' : ''}
+      </button>
+    `).join("");
+    document.getElementById("lang-modal").classList.add("open");
+  }
+
+  function selectLang(code) {
+    selectedLang = code;
+    localStorage.setItem("sk_lang", code);
+    updateLangButton();
+    document.getElementById("lang-modal").classList.remove("open");
+    render();
+  }
+
+  function toggleDark() {
+    document.body.classList.toggle("dark");
+    localStorage.setItem("sk_dark", document.body.classList.contains("dark") ? "1" : "0");
+  }
+
+  function getFilteredClasses() {
+    const langObj = LANG_GROUPS.find(g => g.code === selectedLang);
+    const teacher = langObj ? langObj.teacher : "";
+
+    return allClasses.filter(c => {
+      const g = (c.grupa || "").toUpperCase();
+      const isLang = (c.typ || "").toLowerCase().includes("język") || (c.przedmiot || "").toLowerCase().startsWith("język ");
+      if (isLang) {
+        return (teacher && (c.dydaktyk || "").includes(teacher)) || g.includes(selectedLang);
+      }
+      return g.includes("F_C") || g.includes("F 4") || g.includes("F_4");
+    });
+  }
+
+  function groupIntoZjazdy(classes) {
+    const sorted = [...classes].sort((a, b) => (a.data + a.od).localeCompare(b.data + b.od));
+    const zjazdy = [];
+    for (const item of sorted) {
+      const last = zjazdy[zjazdy.length - 1];
+      if (!last) {
+        zjazdy.push({ dates: [item.data], items: [item] });
+        continue;
+      }
+      const prevDate = new Date(last.dates[last.dates.length - 1]);
+      const currDate = new Date(item.data);
+      const diffDays = (currDate - prevDate) / (1000 * 60 * 60 * 24);
+      if (diffDays <= 2) {
+        if (!last.dates.includes(item.data)) last.dates.push(item.data);
+        last.items.push(item);
+      } else {
+        zjazdy.push({ dates: [item.data], items: [item] });
+      }
+    }
+    return zjazdy;
+  }
+
+  function formatShortDate(iso) {
+    const [, m, d] = iso.split("-");
+    return `${d}.${m}`;
+  }
+
+  function formatDayLabel(iso) {
+    const date = new Date(iso + "T12:00:00");
+    const days = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
+    const months = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
+    return { day: days[date.getDay()], full: `${date.getDate()} ${months[date.getMonth()]}` };
+  }
+
+  function renderLessonCard(c) {
+    const isSub = c.status === "zastępstwo";
+    return `
+      <div class="lesson-row">
+        <div class="time-col">${c.od}<span>${c.do}</span></div>
+        <div class="lesson-card ${isSub ? 'sub' : ''}">
+          <div class="lesson-type">
+            <span>${c.typ || 'ZAJĘCIA'}</span>
+            ${isSub ? '<span class="sub-pill">ZASTĘPSTWO</span>' : ''}
+          </div>
+          <div class="lesson-title">${c.przedmiot}</div>
+          <div class="lesson-meta">${c.godziny} godz. dyd. · ${c.dydaktyk}</div>
+          <div class="lesson-footer">
+            <span>Sala · ${c.sala}</span>
+            <span style="color:var(--muted)">${c.grupa}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderStart(classes, zjazdy) {
+    const now = new Date();
+    const todayIso = now.toISOString().slice(0, 10);
+    const nowMins = now.getHours() * 60 + now.getMinutes();
+
+    const todayClasses = classes.filter(c => c.data === todayIso);
+    let nowHtml = `<div class="status-box"><div class="status-tag">Teraz</div><strong>Brak zajęć w tym momencie</strong><div class="lesson-meta">Sprawdź harmonogram kolejnego zjazdu poniżej.</div></div>`;
+
+    if (todayClasses.length) {
+      const current = todayClasses.find(c => {
+        const [h1, m1] = c.od.split(":").map(Number);
+        const [h2, m2] = c.do.split(":").map(Number);
+        return nowMins >= h1 * 60 + m1 && nowMins < h2 * 60 + m2;
+      });
+      const next = todayClasses.find(c => {
+        const [h1, m1] = c.od.split(":").map(Number);
+        return h1 * 60 + m1 > nowMins;
+      });
+
+      if (current) {
+        nowHtml = `<div class="status-box"><div class="status-tag">Trwają zajęcia</div><strong>${current.przedmiot}</strong><div class="lesson-meta">Do ${current.do} · Sala ${current.sala}</div></div>`;
+      } else if (next) {
+        const [h1, m1] = next.od.split(":").map(Number);
+        const diff = (h1 * 60 + m1) - nowMins;
+        nowHtml = `<div class="status-box"><div class="status-tag">Przerwa / Okienko</div><strong>Za ${diff} min: ${next.przedmiot}</strong><div class="lesson-meta">${next.od}–${next.do} · Sala ${next.sala}</div></div>`;
+      }
+    }
+
+    // Stołówka 13:00 - 14:30
+    let canteenText = "Wydawanie w dni zjazdowe: 13:00–14:30";
+    if (nowMins >= 13 * 60 && nowMins < 14 * 60 + 30) {
+      const left = (14 * 60 + 30) - nowMins;
+      canteenText = `Wydawanie trwa · do końca ${left} min`;
+    }
+
+    // Wybierz bieżący lub najbliższy zjazd
+    let activeIdx = zjazdy.findIndex(z => z.dates[z.dates.length - 1] >= todayIso);
+    if (activeIdx === -1) activeIdx = zjazdy.length - 1;
+    const zjazd = zjazdy[activeIdx];
+
+    let zjazdHtml = "";
+    if (zjazd) {
+      const startD = formatShortDate(zjazd.dates[0]);
+      const endD = formatShortDate(zjazd.dates[zjazd.dates.length - 1]);
+      const isOngoing = zjazd.dates.includes(todayIso);
+      const byDay = zjazd.dates.map(d => {
+        const lbl = formatDayLabel(d);
+        const dayItems = zjazd.items.filter(i => i.data === d);
+        return `
+          <div class="day-header"><span>${lbl.day}</span><span class="date-chip">${lbl.full}</span></div>
+          ${dayItems.map(renderLessonCard).join("")}
+        `;
+      }).join("");
+
+      zjazdHtml = `
+        <div class="section-title">Twój kolejny zjazd</div>
+        <div class="card zjazd-banner">
+          <span class="badge-live">${isOngoing ? 'W TRAKCIE' : 'NADCHODZĄCY'}</span>
+          <div style="font-size:11px; opacity:0.85; font-weight:700;">ZJAZD ${activeIdx + 1} Z ${zjazdy.length}</div>
+          <div style="font-size:22px; font-weight:800; margin:4px 0;">${startD} – ${endD}</div>
+          <div style="font-size:12px; opacity:0.9;">${zjazd.items.length} wpisów w planie</div>
+        </div>
+        ${byDay}
+      `;
+    }
+
+    return `
+      <div class="card faculty-card">
+        <div class="crest">🛡️</div>
+        <div>
+          <div style="font-weight:800; font-size:15px;">Wydział Bezpieczeństwa i Nauk Prawnych</div>
+          <div class="lesson-meta">Kierunek: kryminologia · Studia niestacjonarne II stopnia<br>Rok akademicki 2026/2027</div>
+        </div>
+      </div>
+      <div class="section-title">Co mam teraz i co potem?</div>
+      ${nowHtml}
+      <div class="section-title">Stołówka</div>
+      <div class="card canteen-card">
+        <div style="font-weight:800; font-size:16px;">Obiad</div>
+        <div style="font-size:13px; opacity:0.85;">13:00–14:30</div>
+        <div class="countdown" style="font-size:16px; margin-top:8px;">${canteenText}</div>
+      </div>
+      ${zjazdHtml}
+    `;
+  }
+
+  function renderPlan(classes, zjazdy) {
+    const idx = selectedZjazdIndex !== null ? selectedZjazdIndex : 0;
+    const options = zjazdy.map((z, i) => `
+      <option value="${i}" ${i === idx ? 'selected' : ''}>
+        Zjazd ${String(i + 1).padStart(2, "0")} (${formatShortDate(z.dates[0])}–${formatShortDate(z.dates[z.dates.length - 1])})
+      </option>
+    `).join("");
+
+    const zjazd = zjazdy[idx];
+    if (!zjazd) return `<div class="card">Brak zajęć do wyświetlenia.</div>`;
+
+    const daysHtml = zjazd.dates.map(d => {
+      const lbl = formatDayLabel(d);
+      return `
+        <div class="day-header"><span>${lbl.day}</span><span class="date-chip">${lbl.full}</span></div>
+        ${zjazd.items.filter(i => i.data === d).map(renderLessonCard).join("")}
+      `;
+    }).join("");
+
+    return `
+      <select class="search-input" onchange="selectedZjazdIndex = Number(this.value); render();">
+        ${options}
+      </select>
+      ${daysHtml}
+    `;
+  }
+
+  function renderZjazdy(zjazdy) {
+    const todayIso = new Date().toISOString().slice(0, 10);
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2>Twoje zjazdy</h2>
+        <span class="date-chip">${zjazdy.length} zjazdów</span>
+      </div>
+      ${zjazdy.map((z, i) => {
+        const startD = formatShortDate(z.dates[0]);
+        const endD = formatShortDate(z.dates[z.dates.length - 1]);
+        const isPast = z.dates[z.dates.length - 1] < todayIso;
+        const isNow = z.dates.includes(todayIso);
+        const statusTxt = isNow ? "W TRAKCIE" : (isPast ? "miniony" : "nadchodzący");
+        return `
+          <div class="card zjazd-item ${isNow ? 'current' : ''}" onclick="selectedZjazdIndex=${i}; switchTab('plan');">
+            <div class="zjazd-num">${String(i + 1).padStart(2, "0")}</div>
+            <div style="flex:1;">
+              <div style="font-weight:800; font-size:16px;">${startD}–${endD}</div>
+              <div class="lesson-meta">${z.dates[0].slice(0,4)} · ${z.items.length} wpisów · ${statusTxt}</div>
+            </div>
+            <div style="color:var(--muted);">↗</div>
+          </div>
+        `;
+      }).join("")}
+    `;
+  }
+
+  function renderKontakty(query = "") {
+    const q = query.toLowerCase();
+    const filtered = LECTURERS.filter(l => l.name.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q));
+    return `
+      <h2 style="margin-bottom:8px;">Wykładowcy</h2>
+      <input class="search-input" type="text" placeholder="Szukaj nazwiska lub przedmiotu..." value="${query}" oninput="renderKontaktyInPlace(this.value)" />
+      <div id="contacts-container">${buildContactsCards(filtered)}</div>
+    `;
+  }
+
+  function buildContactsCards(list) {
+    return list.map(l => `
+      <div class="card">
+        <div style="font-weight:800; font-size:16px;">${l.name}</div>
+        <div class="lesson-meta" style="margin-bottom:8px;">${l.subject}</div>
+        ${l.hours ? `
+          <div style="font-size:13px;"><strong>Gabinet:</strong> ${l.room || '—'}</div>
+          <div style="font-size:13px;"><strong>Dyżur:</strong> ${l.hours}</div>
+          <div style="font-size:13px;"><strong>E-mail:</strong> ${l.email}</div>
+          ${l.phone ? `<div style="font-size:13px;"><strong>Telefon:</strong> ${l.phone}</div>` : ''}
+          ${l.note ? `<div class="lesson-meta" style="margin-top:4px;">${l.note}</div>` : ''}
+          <div class="contact-grid">
+            ${l.email ? `<a class="btn-action btn-mail" href="mailto:${l.email}">Napisz e-mail</a>` : ''}
+            ${l.phone ? `<a class="btn-action btn-call" href="tel:${l.phone.replace(/\s+/g,'')}">Zadzwoń</a>` : ''}
+          </div>
+        ` : `<div class="lesson-meta">Brak danych w wykazie dyżurów 2026/2027.</div>`}
+      </div>
+    `).join("");
+  }
+
+  function renderKontaktyInPlace(val) {
+    const q = val.toLowerCase();
+    const filtered = LECTURERS.filter(l => l.name.toLowerCase().includes(q) || l.subject.toLowerCase().includes(q));
+    document.getElementById("contacts-container").innerHTML = buildContactsCards(filtered);
+  }
+
+  function renderKNO() {
+    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
+    return `
+      <h2 style="margin-bottom:8px;">Praca KNO i zaliczenia</h2>
+      <div class="card">
+        ${saved.map((item, idx) => `
+          <div class="kno-row">
+            <label style="display:flex; align-items:center; gap:10px; cursor:pointer; flex:1;">
+              <input type="checkbox" class="kno-check" ${item.done ? 'checked' : ''} onchange="toggleKNO(${idx})" />
+              <span style="${item.done ? 'text-decoration:line-through; opacity:0.6;' : 'font-weight:600;'}">${item.title}</span>
+            </label>
+            <span class="date-chip">${item.deadline}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function toggleKNO(idx) {
+    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
+    saved[idx].done = !saved[idx].done;
+    localStorage.setItem("sk_kno", JSON.stringify(saved));
+    render();
+  }
+
+  function exportICS() {
+    const classes = getFilteredClasses();
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Kryminologii//PL"];
+    classes.forEach((c, i) => {
+      const dtStart = c.data.replace(/-/g, "") + "T" + c.od.replace(":", "") + "00";
+      const dtEnd = c.data.replace(/-/g, "") + "T" + c.do.replace(":", "") + "00";
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:sk-${i}-${dtStart}@apol`,
+        `DTSTART:${dtStart}`,
+        `DTEND:${dtEnd}`,
+        `SUMMARY:${c.przedmiot} (${c.typ})`,
+        `LOCATION:${c.sala}`,
+        `DESCRIPTION:Prowadzący: ${c.dydaktyk}`,
+        "END:VEVENT"
+      );
+    });
+    lines.push("END:VCALENDAR");
+    const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `plan-kryminologia-${selectedLang}.ics`;
+    a.click();
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    render();
+  }
+
+  function render() {
+    const classes = getFilteredClasses();
+    const zjazdy = groupIntoZjazdy(classes);
+    const root = document.getElementById("app-content");
+    if (currentTab === "start") root.innerHTML = renderStart(classes, zjazdy);
+    else if (currentTab === "plan") root.innerHTML = renderPlan(classes, zjazdy);
+    else if (currentTab === "zjazdy") root.innerHTML = renderZjazdy(zjazdy);
+    else if (currentTab === "kontakty") root.innerHTML = renderKontakty();
+    else if (currentTab === "kno") root.innerHTML = renderKNO();
+  }
+
+  init();
+</script>
+</body>
+</html>
