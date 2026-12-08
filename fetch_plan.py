@@ -1,28 +1,48 @@
+import base64
 import json
-import urllib.request
+import urllib.error
 import urllib.parse
-from datetime import datetime, timezone
+import urllib.request
+from datetime import datetime, timedelta, timezone
 
-# Parametry z Twojego zapytania
+# --- KONFIGURACJA ---
+GITHUB_OWNER = "DawidWojtera"
+GITHUB_REPO = "plan-zajec"
+GITHUB_TOKEN = "TUTAJ_WKLEJ_SWOJ_TOKEN"
+
 BASE_URL = "https://wu.apol.edu.pl/wsrest/rest/phz/harmonogram/zajecia"
-GRUPY = [
-    25184, 25180, 25181, 25182, 25183, 25185, 23813, 23814, 23815, 23816,
-    23817, 23818, 16705, 25050, 25046, 25047, 25048, 25049, 17681, 19970,
-    23722, 25051, 25212, 18693, 21218, 22442, 25295, 25296, 25297, 25298,
-    25299, 25300
-]
 
-DATA_OD = "2026-10-01T00:00:00"
-DATA_DO = "2027-04-15T00:00:00"
+# Dynamiczny zakres dat — płynnie obejmuje bieżący oraz kolejny semestr
+now_utc = datetime.now(timezone.utc)
+DATA_OD = (now_utc - timedelta(days=14)).strftime("%Y-%m-%dT00:00:00")
+DATA_DO = (now_utc + timedelta(days=210)).strftime("%Y-%m-%dT00:00:00")
 
-def fetch_all():
+
+def gh_headers():
+    return {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "HA-Plan-Updater"
+    }
+
+
+def load_kierunki():
+    api_url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/kierunki.json"
+    req = urllib.request.Request(api_url, headers=gh_headers())
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        payload = json.loads(resp.read().decode("utf-8"))
+        raw_text = base64.b64decode(payload["content"]).decode("utf-8")
+        return json.loads(raw_text).get("profile", [])
+
+
+def fetch_for_groups(grupy):
     all_items = []
     start = 0
     limit = 200
     page = 1
 
     while True:
-        params = [("idGrupa", str(g)) for g in GRUPY]
+        params = [("idGrupa", str(g)) for g in grupy]
         params += [
             ("idNauczyciel", "0"),
             ("idJednostkaPanelJednostka", "0"),
@@ -55,13 +75,13 @@ def fetch_all():
 
     return all_items
 
+
 def clean_data(raw_items):
     seen = set()
     cleaned = []
 
     for item in raw_items:
         status = (item.get("status") or "").strip().lower()
-        # Pomijamy zajęcia oznaczone jako nieodbyte
         if status == "status nieodbyte":
             continue
 
@@ -71,12 +91,10 @@ def clean_data(raw_items):
         typ = (item.get("typPrzedmiotu") or "").strip()
         przedmiot = (item.get("przedmiot") or "").strip()
 
-        # Usuwamy powtórzony typ z końca nazwy przedmiotu (np. " - Wykład")
         suffix = f" - {typ}"
         if typ and przedmiot.endswith(suffix):
             przedmiot = przedmiot[:-len(suffix)].strip()
 
-        # Klucz do usuwania duplikatów (np. podwójne ID jednostki)
         dedup_key = (
             item.get("dataZajec"),
             item.get("godzinaOd"),
@@ -107,14 +125,59 @@ def clean_data(raw_items):
     cleaned.sort(key=lambda x: (x["data"], x["od"], x["przedmiot"]))
     return cleaned
 
-if __name__ == "__main__":
-    raw = fetch_all()
-    plan = clean_data(raw)
+
+def push_file_to_github(repo_path, plan_list, label):
+    api_url = f"https://api.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/contents/{repo_path}"
+    headers = gh_headers()
+
+    sha = None
+    old_zajecia = None
+    try:
+        req = urllib.request.Request(api_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            existing = json.loads(resp.read().decode("utf-8"))
+            sha = existing.get("sha")
+            old_raw = base64.b64decode(existing.get("content", "")).decode("utf-8")
+            old_zajecia = json.loads(old_raw).get("zajecia")
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+
+    if old_zajecia == plan_list:
+        print(f"[{label}] Brak zmian.")
+        return
+
     output = {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "count": len(plan),
-        "zajecia": plan
+        "count": len(plan_list),
+        "zajecia": plan_list
     }
-    with open("plan.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-    print(f"Zapisano {len(plan)} zajęć do plan.json")
+    content_str = json.dumps(output, ensure_ascii=False, indent=2)
+    payload = {
+        "message": f"Aktualizacja planu: {label}",
+        "content": base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
+    }
+    if sha:
+        payload["sha"] = sha
+
+    put_req = urllib.request.Request(
+        api_url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={**headers, "Content-Type": "application/json"},
+        method="PUT"
+    )
+    with urllib.request.urlopen(put_req, timeout=20) as resp:
+        print(f"[{label}] Zaktualizowano {repo_path} (HTTP {resp.status})")
+
+
+if __name__ == "__main__":
+    profile_list = load_kierunki()
+    for prof in profile_list:
+        grupy = prof.get("idGrupa") or []
+        if not grupy:
+            continue
+        prof_id = prof["id"]
+        label = f"{prof.get('kierunek', prof_id)} ({prof.get('rocznik', '')})"
+        raw = fetch_for_groups(grupy)
+        plan = clean_data(raw)
+        push_file_to_github(f"plans/{prof_id}.json", plan, label)
