@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kryminologia" />
-  <title>Strefa Kryminologii — Plan i Zjazdy</title>
+  <meta name="apple-mobile-web-app-title" content="Plan II st." />
+  <title>Strefa Studenta II st. — Plan i Zjazdy</title>
   <style>
     :root {
       --bg: #f1f5f9; --surface: #ffffff; --surface-soft: #f8fafc; --navy: #14213d;
@@ -25,14 +25,14 @@
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding: env(safe-area-inset-top) 0 48px; }
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
     .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-    .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+    .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; }
     h1 { font-size: 22px; font-weight: 800; }
     .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .pill-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 6px; }
     .pill-btn:hover { border-color: var(--primary); }
     .theme-btn { border-color: var(--primary); }
-    .nav-bar { background: var(--navy); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 16px; }
+    .nav-bar { background: var(--navy); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 16px; }
     .nav-item { background: transparent; border: none; color: #cbd5e1; padding: 10px 4px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .nav-item.active { background: var(--primary); color: #fff; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
@@ -93,29 +93,28 @@
     .zjazd-num { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
     .zjazd-item.current { border: 2px solid #ea580c; }
     .zjazd-item.current .zjazd-num { background: #ffedd5; color: #ea580c; }
-    .search-input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; margin-bottom: 12px; }
+    .search-input, .form-select { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; }
+    .primary-btn { width: 100%; padding: 13px; border-radius: 12px; border: none; background: var(--primary); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 4px; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .btn-action { text-align: center; padding: 9px; border-radius: 10px; font-size: 13px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); }
     .btn-mail { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn-call { background: var(--surface); color: var(--text); }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; place-items: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: grid; }
-    .modal { background: var(--surface); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto; }
-    .lang-option { width: 100%; text-align: left; padding: 13px 15px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; display: block; }
-    .lang-option.selected { border: 2px solid var(--primary); background: var(--primary-soft); }
-    .kno-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); gap: 10px; }
-    .kno-row:last-child { border-bottom: none; }
+    .modal { background: var(--surface); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
     .sync-bar { font-size: 11px; color: var(--muted); text-align: center; margin-top: 18px; }
     @media print { .nav-bar, .toolbar, .sync-bar, .search-input { display: none !important; } body { background: #fff; color: #000; } }
   </style>
 </head>
 <body>
 <div class="container">
-  <div class="topbar"><div class="logo-badge">SK</div><h1>Strefa Kryminologii</h1></div>
-  <div class="subtitle">Studia II stopnia · 2026/2027 · Grupa F-4</div>
+  <div class="topbar"><div class="logo-badge">AP</div><h1 id="app-title">Strefa Studenta</h1></div>
+  <div class="subtitle" id="app-subtitle">Studia II stopnia · niestacjonarne</div>
   <div class="toolbar">
-    <button class="pill-btn" id="btn-lang" onclick="openLangModal()">NIEM1 · Zmień grupę</button>
-    <button class="pill-btn" onclick="exportICS()">📅 Kalendarz (.ics)</button>
+    <button class="pill-btn" id="btn-profile" onclick="openProfileModal()">🎓 Wybierz kierunek i grupę</button>
+    <button class="pill-btn" id="btn-share" onclick="copyShareLink()">🔗 Link dla grupy</button>
+    <button class="pill-btn" onclick="exportICS()">📅 .ics</button>
     <button class="pill-btn" onclick="window.print()">🖨️ PDF</button>
     <button class="pill-btn theme-btn" id="btn-dark" onclick="toggleDark()">🌙 Tryb ciemny</button>
   </div>
@@ -124,67 +123,82 @@
     <button class="nav-item" data-tab="plan" onclick="switchTab('plan')">Plan zajęć</button>
     <button class="nav-item" data-tab="zjazdy" onclick="switchTab('zjazdy')">Zjazdy</button>
     <button class="nav-item" data-tab="kontakty" onclick="switchTab('kontakty')">Kontakty</button>
-    <button class="nav-item" data-tab="kno" onclick="switchTab('kno')">Praca KNO</button>
   </nav>
   <main id="app-content"></main>
   <div class="sync-bar" id="sync-status">Inicjalizacja...</div>
 </div>
 
-<div class="modal-backdrop" id="lang-modal">
+<!-- Kreator wyboru kierunku, roku i grupy -->
+<div class="modal-backdrop" id="profile-modal">
   <div class="modal">
-    <h2 style="margin-bottom:4px;">Wybierz grupę językową</h2>
-    <p class="subtitle">Otworzysz swój plan zajęć wspólnych i lektoratów.</p>
-    <div id="lang-list"></div>
+    <h2 style="margin-bottom:4px;">Konfiguracja planu</h2>
+    <p class="subtitle">Studia niestacjonarne II stopnia · Wybierz kierunek, rok i grupę.</p>
+
+    <label class="form-label">Kierunek studiów</label>
+    <select class="form-select" id="sel-kierunek" onchange="onKierunekChange()"></select>
+
+    <label class="form-label">Rok studiów</label>
+    <select class="form-select" id="sel-rocznik" onchange="onRocznikChange()"></select>
+
+    <label class="form-label">Grupa dziekańska</label>
+    <select class="form-select" id="sel-grupa"></select>
+
+    <label class="form-label">Grupa językowa (lektorat)</label>
+    <select class="form-select" id="sel-jezyk"></select>
+
+    <button class="primary-btn" onclick="saveProfileFromModal()">Zapisz i pokaż plan</button>
   </div>
 </div>
 
 <script>
-  const LANG_GROUPS = [
-    { code: "ANG1", teacher: "Aleksandra Lewicka" },
-    { code: "ANG2", teacher: "Agnieszka Andrzejczyk" },
-    { code: "ANG3", teacher: "Monika Rożek" },
-    { code: "ANG4", teacher: "Tomasz Mazur" },
-    { code: "NIEM1", teacher: "Karolina Siejbik" },
-    { code: "NIEM2", teacher: "Joanna Kempa" }
+  const FALLBACK_CONFIG = [
+    {
+      id: "krym-2st-1rok",
+      kierunek: "Kryminologia",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "I rok (2026/2027)",
+      grupyWspolne: ["F_C"],
+      grupyDziekanskie: [
+        { kod: "F-1", wzorzec: "F 1" }, { kod: "F-2", wzorzec: "F 2" },
+        { kod: "F-3", wzorzec: "F 3" }, { kod: "F-4", wzorzec: "F 4" }
+      ],
+      grupyJezykowe: [
+        { kod: "ANG1", lektor: "Aleksandra Lewicka" }, { kod: "ANG2", lektor: "Agnieszka Andrzejczyk" },
+        { kod: "ANG3", lektor: "Monika Rożek" }, { kod: "ANG4", lektor: "Tomasz Mazur" },
+        { kod: "NIEM1", lektor: "Karolina Siejbik" }, { kod: "NIEM2", lektor: "Joanna Kempa" }
+      ]
+    }
   ];
 
-  const LECTURERS = [
-    { name: "Agnieszka Andrzejczyk", subject: "Język angielski (I/II)", room: "Biblioteka/328", hours: "Środa · 16:10–16:55", email: "a.andrzejczyk@apol.edu.pl", phone: "47 733 5123" },
-    { name: "Joanna Burakiewicz", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "PCAB/221", hours: "Wtorek · 16:10–17:50", email: "j.burakiewicz@apol.edu.pl", phone: "47 733 5489" },
-    { name: "Ewa Duda", subject: "Karnoprawna ochrona porządku publicznego", room: "6B/311", hours: "Poniedziałek · 16:00–16:45", email: "e.duda@apol.edu.pl", phone: "47 733 5364" },
-    { name: "dr Łukasz Foryś", subject: "Strategie rozwoju transportu", room: "2B/111", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "l.forys@apol.edu.pl", phone: "47 733 5144" },
-    { name: "Damian Gładek", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "", hours: "", email: "", phone: "" },
-    { name: "Anna Jóźwicka", subject: "Zaawansowane techniki biblioteczno-informacyjne i informatyczne", room: "", hours: "", email: "", phone: "" },
-    { name: "Grzegorz Kamiński", subject: "Strategie rozwoju transportu", room: "6B/402", hours: "Wtorek · 16:10–16:55", email: "g.kaminski@apol.edu.pl", phone: "47 733 5306" },
-    { name: "Joanna Kempa", subject: "Język niemiecki (I/II)", room: "Biblioteka/324", hours: "Poniedziałek · 16:10–16:55", email: "j.kempa@apol.edu.pl", phone: "47 733 5744" },
-    { name: "Piotr Kupis", subject: "Bezpieczeństwo publiczne", room: "2B/309", hours: "1. i 3. środa miesiąca · 16:10–17:40", email: "p.kupis@apol.edu.pl", phone: "47 733 5651" },
-    { name: "Radosław Kusiak", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "PCAB/216", hours: "Wtorek · 16:00–17:50", email: "r.kusiak@apol.edu.pl", phone: "47 733 5236", note: "W wykazie dyżurów figuruje jako „Radek Kusiak”." },
-    { name: "Aleksandra Lewicka", subject: "Język angielski (I/II)", room: "Biblioteka/312", hours: "Poniedziałek · 16:10–16:55", email: "a.lewicka@apol.edu.pl", phone: "47 733 5982" },
-    { name: "Sławomir Nosarzewski", subject: "Systemy bezpieczeństwa państwa", room: "2B/302", hours: "1. i 3. wtorek miesiąca · 16:10–17:40", email: "s.nosarzewski@apol.edu.pl", phone: "47 733 5262" },
-    { name: "dr Adam Płaczek", subject: "BHP i doskonalenie pierwszej pomocy", room: "", hours: "", email: "", phone: "" },
-    { name: "dr Andrzej Pogorzelski", subject: "Strategie rozwoju transportu", room: "6B/404", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "a.pogorzelski@apol.edu.pl", phone: "47 733 5371" },
-    { name: "Andrzej Pomierski", subject: "Infrastruktura krytyczna państwa", room: "6B/423", hours: "Czwartek · 16:10–16:55", email: "a.pomierski@apol.edu.pl", phone: "47 733 5167" },
-    { name: "dr Agnieszka Sadło-Nowak", subject: "Przestępstwa przeciwko dobrom indywidualnym · System wykonywania kar · Instrumenty prawa karnego", room: "", hours: "", email: "", phone: "" },
-    { name: "Sławomir Sawicki", subject: "BHP i doskonalenie pierwszej pomocy", room: "Hala sportowa/23", hours: "1. i 3. poniedziałek miesiąca · 16:00–18:00", email: "s.sawicki@apol.edu.pl", phone: "47 733 5438" },
-    { name: "Karolina Siejbik", subject: "Język niemiecki (I/II)", room: "Biblioteka/324", hours: "Środa · 16:10–16:55", email: "k.siejbik@apol.edu.pl", phone: "47 733 5735" },
-    { name: "dr Jarosław Sikora", subject: "Bezpieczeństwo publiczne", room: "6B/413", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "jaroslaw.sikora@apol.edu.pl", phone: "47 733 5397" },
-    { name: "dr Kornelia Stępień", subject: "Historia kryminologii", room: "6B/314", hours: "2. i 4. środa miesiąca · 16:10–17:55", email: "k.stepien@apol.edu.pl", phone: "47 733 5531" },
-    { name: "dr hab. Jarosław Truchan", subject: "Systemy bezpieczeństwa państwa", room: "6B/425", hours: "Do uzgodnienia", email: "j.truchan@apol.edu.pl", phone: "" },
-    { name: "dr hab. Agata Tyburska", subject: "Infrastruktura krytyczna państwa", room: "6B/425", hours: "Do uzgodnienia", email: "a.tyburska@apol.edu.pl", phone: "664 909 506" },
-    { name: "Mariusz Wiatr", subject: "Organizacja i funkcjonowanie służb zwalczających przestępczość", room: "Nie podano", hours: "Do uzgodnienia", email: "m.wiatr@apol.edu.pl", phone: "" }
+  const KNOWN_LECTURERS = [
+    { match: "andrzejczyk", room: "Biblioteka/328", hours: "Środa · 16:10–16:55", email: "a.andrzejczyk@apol.edu.pl", phone: "47 733 5123" },
+    { match: "burakiewicz", room: "PCAB/221", hours: "Wtorek · 16:10–17:50", email: "j.burakiewicz@apol.edu.pl", phone: "47 733 5489" },
+    { match: "duda", room: "6B/311", hours: "Poniedziałek · 16:00–16:45", email: "e.duda@apol.edu.pl", phone: "47 733 5364" },
+    { match: "foryś", room: "2B/111", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "l.forys@apol.edu.pl", phone: "47 733 5144" },
+    { match: "kamiński", room: "6B/402", hours: "Wtorek · 16:10–16:55", email: "g.kaminski@apol.edu.pl", phone: "47 733 5306" },
+    { match: "kempa", room: "Biblioteka/324", hours: "Poniedziałek · 16:10–16:55", email: "j.kempa@apol.edu.pl", phone: "47 733 5744" },
+    { match: "kupis", room: "2B/309", hours: "1. i 3. środa miesiąca · 16:10–17:40", email: "p.kupis@apol.edu.pl", phone: "47 733 5651" },
+    { match: "kusiak", room: "PCAB/216", hours: "Wtorek · 16:00–17:50", email: "r.kusiak@apol.edu.pl", phone: "47 733 5236" },
+    { match: "lewicka", room: "Biblioteka/312", hours: "Poniedziałek · 16:10–16:55", email: "a.lewicka@apol.edu.pl", phone: "47 733 5982" },
+    { match: "nosarzewski", room: "2B/302", hours: "1. i 3. wtorek miesiąca · 16:10–17:40", email: "s.nosarzewski@apol.edu.pl", phone: "47 733 5262" },
+    { match: "pogorzelski", room: "6B/404", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "a.pogorzelski@apol.edu.pl", phone: "47 733 5371" },
+    { match: "pomierski", room: "6B/423", hours: "Czwartek · 16:10–16:55", email: "a.pomierski@apol.edu.pl", phone: "47 733 5167" },
+    { match: "sawicki", room: "Hala sportowa/23", hours: "1. i 3. poniedziałek miesiąca · 16:00–18:00", email: "s.sawicki@apol.edu.pl", phone: "47 733 5438" },
+    { match: "siejbik", room: "Biblioteka/324", hours: "Środa · 16:10–16:55", email: "k.siejbik@apol.edu.pl", phone: "47 733 5735" },
+    { match: "sikora", room: "6B/413", hours: "1. i 3. wtorek miesiąca · 16:10–17:50", email: "jaroslaw.sikora@apol.edu.pl", phone: "47 733 5397" },
+    { match: "stępień", room: "6B/314", hours: "2. i 4. środa miesiąca · 16:10–17:55", email: "k.stepien@apol.edu.pl", phone: "47 733 5531" },
+    { match: "truchan", room: "6B/425", hours: "Do uzgodnienia", email: "j.truchan@apol.edu.pl", phone: "" },
+    { match: "tyburska", room: "6B/425", hours: "Do uzgodnienia", email: "a.tyburska@apol.edu.pl", phone: "664 909 506" },
+    { match: "wiatr", room: "Nie podano", hours: "Do uzgodnienia", email: "m.wiatr@apol.edu.pl", phone: "" }
   ];
 
-  const DEFAULT_KNO = [
-    { id: "kno1", title: "Historia Kryminologii — Referat", deadline: "16.12.2026", done: false },
-    { id: "kno2", title: "Przestępstwa przeciwko dobrom indywidualnym — Referat", deadline: "15.01.2027", done: false },
-    { id: "kno3", title: "Organizacja i funkcjonowanie służb (ABW / AW) — Prezentacja", deadline: "16.01.2027", done: true }
-  ];
-
+  let profilesConfig = FALLBACK_CONFIG;
+  let userSel = { profileId: "krym-2st-1rok", grupa: "F-4", jezyk: "NIEM1" };
   let allClasses = [];
-  let selectedLang = localStorage.getItem("sk_lang") || "NIEM1";
   let currentTab = "start";
   let selectedZjazdIndex = null;
 
+  const norm = s => (s || "").toUpperCase().replace(/[_\-]+/g, " ").replace(/\s+/g, " ").trim();
   const isKNO = c => /kno|online/i.test(`${c.typ || ""} ${c.sala || ""} ${c.przedmiot || ""}`);
   const getCardClass = c => isKNO(c) ? "type-kno" : (/wykład/i.test(c.typ || "") ? "type-wyklad" : "type-cwiczenia");
   const getLocalIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -203,40 +217,23 @@
     return { day: days[d.getDay()], full: `${d.getDate()} ${months[d.getMonth()]}` };
   }
 
+  function getActiveProfile() {
+    return profilesConfig.find(p => p.id === userSel.profileId) || profilesConfig[0];
+  }
+
   function setupPWA() {
     try {
-      const c = document.createElement("canvas");
-      c.width = c.height = 512;
+      const c = document.createElement("canvas"); c.width = c.height = 512;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#14213d";
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.fillStyle = "#2563eb";
-      ctx.fillRect(48, 48, 416, 416);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 210px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText("SK", 256, 270);
+      ctx.fillStyle = "#14213d"; ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#2563eb"; ctx.fillRect(48, 48, 416, 416);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 200px sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("AP", 256, 270);
       const iconUrl = c.toDataURL("image/png");
-
-      const appleIcon = document.createElement("link");
-      appleIcon.rel = "apple-touch-icon";
-      appleIcon.href = iconUrl;
+      const appleIcon = document.createElement("link"); appleIcon.rel = "apple-touch-icon"; appleIcon.href = iconUrl;
       document.head.appendChild(appleIcon);
-
-      const manifest = {
-        name: "Strefa Kryminologii — Plan i Zjazdy",
-        short_name: "Kryminologia",
-        start_url: "./",
-        scope: "./",
-        display: "standalone",
-        background_color: "#0b1120",
-        theme_color: "#14213d",
-        icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
-      };
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      const manifest = { name: "Strefa Studenta II st.", short_name: "Plan II st.", start_url: "./", scope: "./", display: "standalone", background_color: "#0b1120", theme_color: "#14213d", icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+      const link = document.createElement("link"); link.rel = "manifest"; link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
       document.head.appendChild(link);
     } catch (e) {}
   }
@@ -249,17 +246,96 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", isDark ? "#0b1120" : "#f1f5f9");
   }
+  const toggleDark = () => applyTheme(!document.body.classList.contains("dark"));
 
-  function toggleDark() {
-    applyTheme(!document.body.classList.contains("dark"));
+  /* --- KREATOR WYBORU PROFILU --- */
+  function openProfileModal() {
+    const prof = getActiveProfile();
+    const kierunki = [...new Set(profilesConfig.map(p => p.kierunek))];
+    const selK = document.getElementById("sel-kierunek");
+    selK.innerHTML = kierunki.map(k => `<option value="${k}" ${k === prof.kierunek ? "selected" : ""}>${k}</option>`).join("");
+    onKierunekChange(prof);
+    document.getElementById("profile-modal").classList.add("open");
   }
 
+  function onKierunekChange(prefProf = null) {
+    const k = document.getElementById("sel-kierunek").value;
+    const matching = profilesConfig.filter(p => p.kierunek === k);
+    const selR = document.getElementById("sel-rocznik");
+    const targetId = prefProf ? prefProf.id : (matching[0] && matching[0].id);
+    selR.innerHTML = matching.map(p => `<option value="${p.id}" ${p.id === targetId ? "selected" : ""}>${p.rocznik}</option>`).join("");
+    onRocznikChange();
+  }
+
+  function onRocznikChange() {
+    const pId = document.getElementById("sel-rocznik").value;
+    const prof = profilesConfig.find(p => p.id === pId) || profilesConfig[0];
+    const selG = document.getElementById("sel-grupa");
+    const groups = prof.grupyDziekanskie || [];
+    selG.innerHTML = groups.length
+      ? groups.map(g => `<option value="${g.kod}" ${g.kod === userSel.grupa ? "selected" : ""}>Grupa ${g.kod}</option>`).join("")
+      : `<option value="">Wszystkie grupy</option>`;
+
+    const selJ = document.getElementById("sel-jezyk");
+    const langs = prof.grupyJezykowe || [];
+    selJ.innerHTML = langs.length
+      ? langs.map(l => `<option value="${l.kod}" ${l.kod === userSel.jezyk ? "selected" : ""}>${l.kod}${l.lektor ? ` — ${l.lektor}` : ""}</option>`).join("")
+      : `<option value="">Brak lektoratów</option>`;
+  }
+
+  async function saveProfileFromModal() {
+    userSel = {
+      profileId: document.getElementById("sel-rocznik").value,
+      grupa: document.getElementById("sel-grupa").value,
+      jezyk: document.getElementById("sel-jezyk").value
+    };
+    localStorage.setItem("sk_user_sel", JSON.stringify(userSel));
+    selectedZjazdIndex = null;
+    document.getElementById("profile-modal").classList.remove("open");
+    updateHeaderUI();
+    await loadScheduleData();
+  }
+
+  function copyShareLink() {
+    const url = new URL(window.location.origin + window.location.pathname);
+    url.searchParams.set("p", userSel.profileId);
+    if (userSel.grupa) url.searchParams.set("g", userSel.grupa);
+    if (userSel.jezyk) url.searchParams.set("l", userSel.jezyk);
+    navigator.clipboard?.writeText(url.toString());
+    const btn = document.getElementById("btn-share");
+    btn.textContent = "✅ Skopiowano link!";
+    setTimeout(() => { btn.textContent = "🔗 Link dla grupy"; }, 2500);
+  }
+
+  function updateHeaderUI() {
+    const prof = getActiveProfile();
+    document.getElementById("app-title").textContent = `Strefa: ${prof.kierunek}`;
+    document.getElementById("app-subtitle").textContent = `Studia II stopnia · niestacjonarne · ${prof.rocznik}${userSel.grupa ? ` · Grupa ${userSel.grupa}` : ""}`;
+    document.getElementById("btn-profile").textContent = `🎓 ${prof.kierunek} (${userSel.grupa || "All"} / ${userSel.jezyk || "—"})`;
+  }
+
+  /* --- FILTROWANIE I GRUPOWANIE ZJAZDÓW --- */
   function getFiltered() {
-    const teacher = (LANG_GROUPS.find(g => g.code === selectedLang) || {}).teacher || "";
+    const prof = getActiveProfile();
+    const gObj = (prof.grupyDziekanskie || []).find(g => g.kod === userSel.grupa);
+    const lObj = (prof.grupyJezykowe || []).find(l => l.kod === userSel.jezyk);
+    const targetWzorzec = gObj ? norm(gObj.wzorzec) : "";
+    const otherWzorce = (prof.grupyDziekanskie || []).filter(g => g.kod !== userSel.grupa).map(g => norm(g.wzorzec));
+    const sharedWzorce = (prof.grupyWspolne || []).map(norm);
+
     return allClasses.filter(c => {
-      const g = (c.grupa || "").toUpperCase();
+      const gNorm = norm(c.grupa);
       const isLang = /język/i.test(`${c.typ || ""} ${c.przedmiot || ""}`);
-      return isLang ? ((teacher && (c.dydaktyk || "").includes(teacher)) || g.includes(selectedLang)) : (g.includes("F_C") || g.includes("F 4") || g.includes("F_4"));
+      if (isLang) {
+        if (!userSel.jezyk) return true;
+        const matchTeacher = lObj && lObj.lektor && (c.dydaktyk || "").includes(lObj.lektor);
+        const matchCode = gNorm.includes(norm(userSel.jezyk));
+        return matchTeacher || matchCode;
+      }
+      if (!targetWzorzec) return true;
+      if (gNorm.includes(targetWzorzec)) return true;
+      if (sharedWzorce.some(sw => gNorm.includes(sw))) return true;
+      return !otherWzorce.some(ow => ow && gNorm.includes(ow));
     });
   }
 
@@ -281,6 +357,7 @@
     return res;
   }
 
+  /* --- WIDŻETY NA ŻYWO --- */
   function buildLiveHtml(classes) {
     const now = new Date(), nowMs = now.getTime();
     const today = classes.filter(c => c.data === getLocalIso(now)).sort((a, b) => a.od.localeCompare(b.od));
@@ -345,6 +422,7 @@
     if (c) c.innerHTML = buildCanteenHtml();
   }
 
+  /* --- RENDEROWANIE WIDOKÓW --- */
   const renderCard = c => `
     <div class="lesson-row">
       <div class="time-col">${c.od}<span>${c.do}</span></div>
@@ -368,6 +446,7 @@
   }
 
   function renderStart(classes, zjazdy) {
+    const prof = getActiveProfile();
     const todayIso = getLocalIso();
     const isZjazdToday = zjazdy.some(z => z.dates.includes(todayIso));
 
@@ -375,7 +454,7 @@
     if (idx === -1) idx = zjazdy.length - 1;
     const z = zjazdy[idx];
 
-    const liveAndCanteenHtml = isZjazdToday ? `
+    const liveHtml = isZjazdToday ? `
       <div class="section-title">Co mam teraz i co potem?</div>
       <div id="live-status-widget">${buildLiveHtml(classes)}</div>
       <div class="section-title">Stołówka</div>
@@ -395,11 +474,11 @@
         <div style="font-size:12px;opacity:.9;">${z.items.length} wpisów w planie</div>
       </div>
       ${renderDays(z)}
-    ` : "";
+    ` : `<div class="card">Brak zajęć w planie dla wybranej grupy.</div>`;
 
     return `
-      <div class="card faculty-card"><div class="crest">🛡️</div><div><div style="font-weight:800;font-size:15px;">Wydział Bezpieczeństwa i Nauk Prawnych</div><div class="lesson-meta">Kierunek: kryminologia · Studia niestacjonarne II stopnia · 2026/2027</div></div></div>
-      ${liveAndCanteenHtml}
+      <div class="card faculty-card"><div class="crest">🛡️</div><div><div style="font-weight:800;font-size:15px;">${prof.wydzial || "Akademia Policji w Szczytnie"}</div><div class="lesson-meta">Kierunek: ${prof.kierunek} · Studia II stopnia (niestacjonarne) · ${prof.rocznik}</div></div></div>
+      ${liveHtml}
       ${zHtml}`;
   }
 
@@ -424,43 +503,36 @@
       }).join("")}`;
   }
 
-  function buildContacts(q = "") {
-    return LECTURERS.filter(l => (l.name + " " + l.subject).toLowerCase().includes(q.toLowerCase())).map(l => `
+  function buildLecturersList(classes) {
+    const map = {};
+    classes.forEach(c => {
+      const name = (c.dydaktyk || "").trim();
+      if (!name) return;
+      if (!map[name]) map[name] = { name, subjects: new Set() };
+      map[name].subjects.add(c.przedmiot);
+    });
+    return Object.values(map).sort((a, b) => a.name.localeCompare(b.name, "pl")).map(item => {
+      const info = KNOWN_LECTURERS.find(k => item.name.toLowerCase().includes(k.match)) || {};
+      return {
+        name: item.name,
+        subject: [...item.subjects].join(" · "),
+        room: info.room || "",
+        hours: info.hours || "",
+        email: info.email || "",
+        phone: info.phone || ""
+      };
+    });
+  }
+
+  function buildContactsHtml(classes, q = "") {
+    const list = buildLecturersList(classes).filter(l => (l.name + " " + l.subject).toLowerCase().includes(q.toLowerCase()));
+    if (!list.length) return `<div class="card">Brak prowadzących pasujących do wyszukiwania.</div>`;
+    return list.map(l => `
       <div class="card">
         <div style="font-weight:800;font-size:16px;">${l.name}</div>
         <div class="lesson-meta" style="margin-bottom:8px;">${l.subject}</div>
-        ${l.hours ? `<div style="font-size:13px;"><strong>Gabinet:</strong> ${l.room || "—"} · <strong>Dyżur:</strong> ${l.hours}</div><div style="font-size:13px;"><strong>E-mail:</strong> ${l.email}${l.phone ? ` · <strong>Tel:</strong> ${l.phone}` : ""}</div>${l.note ? `<div class="lesson-meta" style="margin-top:4px;">${l.note}</div>` : ""}<div class="contact-grid">${l.email ? `<a class="btn-action btn-mail" href="mailto:${l.email}">Napisz e-mail</a>` : ""}${l.phone ? `<a class="btn-action btn-call" href="tel:${l.phone.replace(/\s+/g, "")}">Zadzwoń</a>` : ""}</div>` : `<div class="lesson-meta">Brak danych w wykazie dyżurów.</div>`}
+        ${l.hours ? `<div style="font-size:13px;"><strong>Gabinet:</strong> ${l.room || "—"} · <strong>Dyżur:</strong> ${l.hours}</div><div style="font-size:13px;"><strong>E-mail:</strong> ${l.email}${l.phone ? ` · <strong>Tel:</strong> ${l.phone}` : ""}</div><div class="contact-grid">${l.email ? `<a class="btn-action btn-mail" href="mailto:${l.email}">Napisz e-mail</a>` : ""}${l.phone ? `<a class="btn-action btn-call" href="tel:${l.phone.replace(/\s+/g, "")}">Zadzwoń</a>` : ""}</div>` : `<div class="lesson-meta">Brak szczegółów dyżuru w bazie kontaktów.</div>`}
       </div>`).join("");
-  }
-
-  function renderKNO(classes) {
-    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
-    const knoList = classes.filter(isKNO).sort((a, b) => (a.data + a.od).localeCompare(b.data + b.od));
-    return `
-      <h2 style="margin-bottom:8px;">Praca KNO i zaliczenia</h2>
-      <div class="card">${saved.map((it, i) => `<div class="kno-row"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;"><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleKNO(${i})" /><span style="${it.done ? "text-decoration:line-through;opacity:.6;" : "font-weight:600;"}">${it.title}</span></label><span class="date-chip">${it.deadline}</span></div>`).join("")}</div>
-      <div class="section-title">Terminy zajęć KNO w planie (${knoList.length})</div>
-      ${knoList.map(c => `<div class="lesson-card type-kno" style="margin-bottom:10px;"><div class="lesson-type"><span>${c.typ}</span><span class="date-chip" style="background:rgba(255,255,255,0.6);color:inherit;border:none;">${fmtShort(c.data)} · ${c.od}–${c.do}</span></div><div class="lesson-title">${c.przedmiot}</div><div class="lesson-meta">${c.dydaktyk} · ${c.godziny} godz. dyd.</div></div>`).join("")}`;
-  }
-
-  function toggleKNO(i) {
-    const saved = JSON.parse(localStorage.getItem("sk_kno") || "null") || DEFAULT_KNO;
-    saved[i].done = !saved[i].done;
-    localStorage.setItem("sk_kno", JSON.stringify(saved));
-    render();
-  }
-
-  function openLangModal() {
-    document.getElementById("lang-list").innerHTML = LANG_GROUPS.map(g => `<button class="lang-option ${g.code === selectedLang ? "selected" : ""}" onclick="selectLang('${g.code}')"><strong style="color:var(--primary)">${g.code}</strong><div>${g.teacher}</div></button>`).join("");
-    document.getElementById("lang-modal").classList.add("open");
-  }
-
-  function selectLang(code) {
-    selectedLang = code;
-    localStorage.setItem("sk_lang", code);
-    document.getElementById("btn-lang").textContent = `${code} · Zmień grupę`;
-    document.getElementById("lang-modal").classList.remove("open");
-    render();
   }
 
   function switchTab(tab) {
@@ -470,14 +542,14 @@
   }
 
   function exportICS() {
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Kryminologii//PL"];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Studenta II st.//PL"];
     getFiltered().forEach((c, i) => {
-      lines.push("BEGIN:VEVENT", `UID:sk-${i}-${c.data}@apol`, `DTSTART:${c.data.replace(/-/g, "")}T${c.od.replace(":", "")}00`, `DTEND:${c.data.replace(/-/g, "")}T${c.do.replace(":", "")}00`, `SUMMARY:${c.przedmiot}`, `LOCATION:${c.sala}`, "END:VEVENT");
+      lines.push("BEGIN:VEVENT", `UID:apol-${i}-${c.data}@plan`, `DTSTART:${c.data.replace(/-/g, "")}T${c.od.replace(":", "")}00`, `DTEND:${c.data.replace(/-/g, "")}T${c.do.replace(":", "")}00`, `SUMMARY:${c.przedmiot}`, `LOCATION:${c.sala}`, "END:VEVENT");
     });
     lines.push("END:VCALENDAR");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }));
-    a.download = `plan-${selectedLang}.ics`;
+    a.download = `plan-${userSel.profileId}-${userSel.grupa || "all"}.ics`;
     a.click();
   }
 
@@ -487,36 +559,68 @@
     if (currentTab === "start") root.innerHTML = renderStart(classes, zjazdy);
     else if (currentTab === "plan") root.innerHTML = renderPlan(zjazdy);
     else if (currentTab === "zjazdy") root.innerHTML = renderZjazdy(zjazdy);
-    else if (currentTab === "kontakty") root.innerHTML = `<h2 style="margin-bottom:8px;">Wykładowcy</h2><input class="search-input" placeholder="Szukaj nazwiska lub przedmiotu..." oninput="document.getElementById('c-list').innerHTML=buildContacts(this.value)" /><div id="c-list">${buildContacts()}</div>`;
-    else if (currentTab === "kno") root.innerHTML = renderKNO(classes);
+    else if (currentTab === "kontakty") root.innerHTML = `<h2 style="margin-bottom:8px;">Wykładowcy</h2><input class="search-input" placeholder="Szukaj nazwiska lub przedmiotu..." oninput="document.getElementById('c-list').innerHTML=buildContactsHtml(getFiltered(),this.value)" /><div id="c-list">${buildContactsHtml(classes)}</div>`;
+  }
+
+  async function loadScheduleData() {
+    const pId = userSel.profileId;
+    const cacheKey = `sk_cache_${pId}`;
+    allClasses = [];
+    try {
+      const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+      if (cached && cached.zajecia) allClasses = cached.zajecia;
+    } catch (e) {}
+    render();
+
+    const urls = [`./plans/${pId}.json?t=${Date.now()}`];
+    if (pId === "krym-2st-1rok") urls.push(`./plan.json?t=${Date.now()}`);
+
+    for (const url of urls) {
+      try {
+        const ctrl = new AbortController();
+        setTimeout(() => ctrl.abort(), 5000);
+        const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+        if (!res.ok) continue;
+        const data = await res.json();
+        if (data && Array.isArray(data.zajecia)) {
+          allClasses = data.zajecia;
+          localStorage.setItem(cacheKey, JSON.stringify(data));
+          const dt = new Date(data.updatedAt).toLocaleString("pl-PL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+          document.getElementById("sync-status").textContent = `Dane z WU · Synchronizacja: ${dt} (${allClasses.length} wpisów)`;
+          render();
+          return;
+        }
+      } catch (e) {}
+    }
+    document.getElementById("sync-status").textContent = allClasses.length
+      ? `Załadowano z pamięci (${allClasses.length} wpisów)`
+      : `Brak pliku plans/${pId}.json — uzupełnij idGrupa w kierunki.json i uruchom synchronizację`;
   }
 
   async function init() {
     setupPWA();
     applyTheme(localStorage.getItem("sk_dark") === "1");
-    document.getElementById("btn-lang").textContent = `${selectedLang} · Zmień grupę`;
-    try {
-      const cached = JSON.parse(localStorage.getItem("sk_plan_cache") || "null");
-      if (cached && cached.zajecia) allClasses = cached.zajecia;
-    } catch (e) {}
-    render();
-    setInterval(updateLiveTick, 1000);
 
     try {
-      const ctrl = new AbortController();
-      setTimeout(() => ctrl.abort(), 5000);
-      const res = await fetch("./plan.json?t=" + Date.now(), { signal: ctrl.signal, cache: "no-store" });
-      const data = await res.json();
-      if (data && data.zajecia) {
-        allClasses = data.zajecia;
-        localStorage.setItem("sk_plan_cache", JSON.stringify(data));
-        const dt = new Date(data.updatedAt).toLocaleString("pl-PL", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-        document.getElementById("sync-status").textContent = `Dane z WU · Synchronizacja: ${dt} (${allClasses.length} wpisów)`;
-        render();
+      const res = await fetch("./kierunki.json?t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) {
+        const cfg = await res.json();
+        if (cfg && Array.isArray(cfg.profile) && cfg.profile.length) profilesConfig = cfg.profile;
       }
-    } catch (e) {
-      document.getElementById("sync-status").textContent = `Załadowano z pamięci (${allClasses.length} wpisów)`;
+    } catch (e) {}
+
+    const params = new URLSearchParams(window.location.search);
+    const saved = JSON.parse(localStorage.getItem("sk_user_sel") || "null");
+    if (params.get("p")) {
+      userSel = { profileId: params.get("p"), grupa: params.get("g") || "", jezyk: params.get("l") || "" };
+      localStorage.setItem("sk_user_sel", JSON.stringify(userSel));
+    } else if (saved) {
+      userSel = saved;
     }
+
+    updateHeaderUI();
+    await loadScheduleData();
+    setInterval(updateLiveTick, 1000);
   }
 
   init();
