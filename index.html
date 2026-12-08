@@ -9,12 +9,12 @@
       --bg: #f1f5f9; --surface: #ffffff; --surface-soft: #f8fafc; --navy: #14213d;
       --primary: #2563eb; --primary-soft: #eff6ff; --text: #0f172a; --muted: #64748b;
       --border: #e2e8f0; --track: #e2e8f0; --success: #16a34a; --warning: #d97706;
-      --warning-bg: #fef3c7; --radius: 16px; --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --radius: 16px; --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
     body.dark {
       --bg: #0b1120; --surface: #131c31; --surface-soft: #1b2640; --navy: #0f172a;
       --primary: #3b82f6; --primary-soft: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
-      --border: #26334d; --track: #26334d; --warning-bg: #451a03; --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      --border: #26334d; --track: #26334d; --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 48px; }
@@ -52,18 +52,38 @@
     .countdown { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 6px; }
     .zjazd-banner { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border: none; position: relative; }
     .badge-live { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .day-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 8px; font-weight: 800; font-size: 16px; }
-    .date-chip { background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+
+    /* Przerywnik i nagłówki dni */
+    .day-divider { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
+    .day-divider::before, .day-divider::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
+    .day-header { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--navy); box-shadow: var(--shadow); font-weight: 800; font-size: 15px; text-transform: capitalize; }
+    body.dark .day-header { border-left-color: var(--primary); }
+    .date-chip { background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+
+    /* Kafelki zajęć i zróżnicowane gradienty */
     .lesson-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px; margin-bottom: 10px; }
     .time-col { font-size: 13px; font-weight: 800; padding-top: 14px; text-align: right; font-variant-numeric: tabular-nums; }
     .time-col span { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
     .lesson-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; box-shadow: var(--shadow); }
-    .lesson-card.sub { border-color: var(--warning); background: var(--warning-bg); }
+    .lesson-card.type-wyklad { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-left: 4px solid #2563eb; }
+    body.dark .lesson-card.type-wyklad { background: linear-gradient(135deg, #131c31 0%, #172554 100%); border-left: 4px solid #3b82f6; }
+    .lesson-card.type-cwiczenia { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-left: 4px solid #059669; }
+    body.dark .lesson-card.type-cwiczenia { background: linear-gradient(135deg, #131c31 0%, #064e3b 100%); border-left: 4px solid #10b981; }
+    .lesson-card.type-kno { background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100%); border: 1px solid #c4b5fd; border-left: 4px solid #7c3aed; }
+    body.dark .lesson-card.type-kno { background: linear-gradient(135deg, #2e1065 0%, #1e1b4b 100%); border: 1px solid #5b21b6; border-left: 4px solid #a78bfa; }
+    .lesson-card.sub { border-color: var(--warning); box-shadow: 0 0 0 1px var(--warning); }
+
     .lesson-type { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .type-cwiczenia .lesson-type { color: #059669; }
+    body.dark .type-cwiczenia .lesson-type { color: #34d399; }
+    .type-kno .lesson-type { color: #7c3aed; }
+    body.dark .type-kno .lesson-type { color: #c4b5fd; }
+
     .sub-pill { background: var(--warning); color: #fff; padding: 2px 7px; border-radius: 6px; }
     .lesson-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .lesson-meta { font-size: 12px; color: var(--muted); }
-    .lesson-footer { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 12px; font-weight: 600; }
+    .lesson-footer { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25); font-size: 12px; font-weight: 600; }
+
     .zjazd-item { display: flex; align-items: center; gap: 14px; cursor: pointer; }
     .zjazd-num { width: 44px; height: 44px; border-radius: 12px; background: var(--primary-soft); color: var(--primary); font-weight: 800; font-size: 16px; display: grid; place-items: center; flex-shrink: 0; }
     .zjazd-item.current { border: 2px solid #ea580c; }
@@ -161,6 +181,7 @@
   let selectedZjazdIndex = null;
 
   const isKNO = c => /kno|online/i.test(`${c.typ || ""} ${c.sala || ""} ${c.przedmiot || ""}`);
+  const getCardClass = c => isKNO(c) ? "type-kno" : (/wykład/i.test(c.typ || "") ? "type-wyklad" : "type-cwiczenia");
   const getLocalIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const toTodayMs = (t, now) => { const [h, m] = t.split(":").map(Number); return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0).getTime(); };
   const fmtShort = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
@@ -207,7 +228,7 @@
   function buildLiveHtml(classes) {
     const now = new Date(), nowMs = now.getTime();
     const today = classes.filter(c => c.data === getLocalIso(now)).sort((a, b) => a.od.localeCompare(b.od));
-    if (!today.length) return `<div class="status-box"><div class="status-header"><span class="status-tag">Teraz</span></div><div class="status-main-title">Brak zajęć w dniu dzisiejszym</div><div class="lesson-meta">Sprawdź harmonogram kolejnego zjazdu poniżej.</div></div>`;
+    if (!today.length) return "";
 
     const curIdx = today.findIndex(c => nowMs >= toTodayMs(c.od, now) && nowMs < toTodayMs(c.do, now));
     if (curIdx !== -1) {
@@ -271,13 +292,24 @@
   const renderCard = c => `
     <div class="lesson-row">
       <div class="time-col">${c.od}<span>${c.do}</span></div>
-      <div class="lesson-card ${c.status === "zastępstwo" ? "sub" : ""}">
+      <div class="lesson-card ${getCardClass(c)} ${c.status === "zastępstwo" ? "sub" : ""}">
         <div class="lesson-type"><span>${c.typ || "ZAJĘCIA"}</span>${c.status === "zastępstwo" ? '<span class="sub-pill">ZASTĘPSTWO</span>' : ""}</div>
         <div class="lesson-title">${c.przedmiot}</div>
         <div class="lesson-meta">${c.godziny} godz. dyd. · ${c.dydaktyk}</div>
         <div class="lesson-footer"><span>Sala · ${c.sala}</span><span style="color:var(--muted)">${c.grupa}</span></div>
       </div>
     </div>`;
+
+  function renderDays(z) {
+    return z.dates.map((d, idx) => `
+      ${idx > 0 ? `<div class="day-divider">Kolejny dzień zjazdu</div>` : ""}
+      <div class="day-header">
+        <span>📅 ${fmtDay(d).day}</span>
+        <span class="date-chip" style="background:var(--primary-soft);color:var(--primary);border:none;">${fmtDay(d).full}</span>
+      </div>
+      ${z.items.filter(i => i.data === d).map(renderCard).join("")}
+    `).join("");
+  }
 
   function renderStart(classes, zjazdy) {
     const todayIso = getLocalIso();
@@ -306,7 +338,7 @@
         <div style="font-size:22px;font-weight:800;margin:4px 0;">${fmtShort(z.dates[0])} – ${fmtShort(z.dates[z.dates.length - 1])}</div>
         <div style="font-size:12px;opacity:.9;">${z.items.length} wpisów w planie</div>
       </div>
-      ${z.dates.map(d => `<div class="day-header"><span>${fmtDay(d).day}</span><span class="date-chip">${fmtDay(d).full}</span></div>${z.items.filter(i => i.data === d).map(renderCard).join("")}`).join("")}
+      ${renderDays(z)}
     ` : "";
 
     return `
@@ -323,7 +355,7 @@
       <select class="search-input" onchange="selectedZjazdIndex=Number(this.value);render();">
         ${zjazdy.map((zj, i) => `<option value="${i}" ${i === idx ? "selected" : ""}>Zjazd ${String(i + 1).padStart(2, "0")} (${fmtShort(zj.dates[0])}–${fmtShort(zj.dates[zj.dates.length - 1])})</option>`).join("")}
       </select>
-      ${z.dates.map(d => `<div class="day-header"><span>${fmtDay(d).day}</span><span class="date-chip">${fmtDay(d).full}</span></div>${z.items.filter(i => i.data === d).map(renderCard).join("")}`).join("")}`;
+      ${renderDays(z)}`;
   }
 
   function renderZjazdy(zjazdy) {
@@ -352,7 +384,7 @@
       <h2 style="margin-bottom:8px;">Praca KNO i zaliczenia</h2>
       <div class="card">${saved.map((it, i) => `<div class="kno-row"><label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;"><input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleKNO(${i})" /><span style="${it.done ? "text-decoration:line-through;opacity:.6;" : "font-weight:600;"}">${it.title}</span></label><span class="date-chip">${it.deadline}</span></div>`).join("")}</div>
       <div class="section-title">Terminy zajęć KNO w planie (${knoList.length})</div>
-      ${knoList.map(c => `<div class="card" style="padding:12px 14px;"><div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span class="lesson-type" style="margin:0;">${c.typ}</span><span class="date-chip">${fmtShort(c.data)} · ${c.od}–${c.do}</span></div><div style="font-weight:700;font-size:14px;">${c.przedmiot}</div><div class="lesson-meta">${c.dydaktyk} · ${c.godziny} godz. dyd.</div></div>`).join("")}`;
+      ${knoList.map(c => `<div class="lesson-card type-kno" style="margin-bottom:10px;"><div class="lesson-type"><span>${c.typ}</span><span class="date-chip" style="background:rgba(255,255,255,0.6);color:inherit;border:none;">${fmtShort(c.data)} · ${c.od}–${c.do}</span></div><div class="lesson-title">${c.przedmiot}</div><div class="lesson-meta">${c.dydaktyk} · ${c.godziny} godz. dyd.</div></div>`).join("")}`;
   }
 
   function toggleKNO(i) {
