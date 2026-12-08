@@ -2,7 +2,12 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f1f5f9" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kryminologia" />
   <title>Strefa Kryminologii — Plan i Zjazdy</title>
   <style>
     :root {
@@ -17,14 +22,16 @@
       --border: #26334d; --track: #26334d; --shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding-bottom: 48px; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; padding: env(safe-area-inset-top) 0 48px; }
     .container { max-width: 680px; margin: 0 auto; padding: 16px; }
     .topbar { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
     .logo-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
     h1 { font-size: 22px; font-weight: 800; }
     .subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
     .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-    .pill-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); }
+    .pill-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow); display: inline-flex; align-items: center; gap: 6px; }
+    .pill-btn:hover { border-color: var(--primary); }
+    .theme-btn { border-color: var(--primary); }
     .nav-bar { background: var(--navy); border-radius: 18px; padding: 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 16px; }
     .nav-item { background: transparent; border: none; color: #cbd5e1; padding: 10px 4px; border-radius: 12px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .nav-item.active { background: var(--primary); color: #fff; }
@@ -53,14 +60,12 @@
     .zjazd-banner { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border: none; position: relative; }
     .badge-live { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
 
-    /* Przerywnik i nagłówki dni */
     .day-divider { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; color: var(--muted); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; }
     .day-divider::before, .day-divider::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--border), transparent); }
     .day-header { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; padding: 10px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--navy); box-shadow: var(--shadow); font-weight: 800; font-size: 15px; text-transform: capitalize; }
     body.dark .day-header { border-left-color: var(--primary); }
     .date-chip { background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 
-    /* Kafelki zajęć i zróżnicowane gradienty */
     .lesson-row { display: grid; grid-template-columns: 56px 1fr; gap: 10px; margin-bottom: 10px; }
     .time-col { font-size: 13px; font-weight: 800; padding-top: 14px; text-align: right; font-variant-numeric: tabular-nums; }
     .time-col span { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
@@ -112,7 +117,7 @@
     <button class="pill-btn" id="btn-lang" onclick="openLangModal()">NIEM1 · Zmień grupę</button>
     <button class="pill-btn" onclick="exportICS()">📅 Kalendarz (.ics)</button>
     <button class="pill-btn" onclick="window.print()">🖨️ PDF</button>
-    <button class="pill-btn" onclick="toggleDark()">🌙</button>
+    <button class="pill-btn theme-btn" id="btn-dark" onclick="toggleDark()">🌙 Tryb ciemny</button>
   </div>
   <nav class="nav-bar">
     <button class="nav-item active" data-tab="start" onclick="switchTab('start')">Start</button>
@@ -196,6 +201,57 @@
     const days = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
     const months = ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"];
     return { day: days[d.getDay()], full: `${d.getDate()} ${months[d.getMonth()]}` };
+  }
+
+  function setupPWA() {
+    try {
+      const c = document.createElement("canvas");
+      c.width = c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#14213d";
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = "#2563eb";
+      ctx.fillRect(48, 48, 416, 416);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 210px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SK", 256, 270);
+      const iconUrl = c.toDataURL("image/png");
+
+      const appleIcon = document.createElement("link");
+      appleIcon.rel = "apple-touch-icon";
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifest = {
+        name: "Strefa Kryminologii — Plan i Zjazdy",
+        short_name: "Kryminologia",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#14213d",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }]
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      document.head.appendChild(link);
+    } catch (e) {}
+  }
+
+  function applyTheme(isDark) {
+    document.body.classList.toggle("dark", isDark);
+    localStorage.setItem("sk_dark", isDark ? "1" : "0");
+    const btn = document.getElementById("btn-dark");
+    if (btn) btn.innerHTML = isDark ? "☀️ Tryb jasny" : "🌙 Tryb ciemny";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", isDark ? "#0b1120" : "#f1f5f9");
+  }
+
+  function toggleDark() {
+    applyTheme(!document.body.classList.contains("dark"));
   }
 
   function getFiltered() {
@@ -407,11 +463,6 @@
     render();
   }
 
-  function toggleDark() {
-    document.body.classList.toggle("dark");
-    localStorage.setItem("sk_dark", document.body.classList.contains("dark") ? "1" : "0");
-  }
-
   function switchTab(tab) {
     currentTab = tab;
     document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
@@ -441,7 +492,8 @@
   }
 
   async function init() {
-    if (localStorage.getItem("sk_dark") === "1") document.body.classList.add("dark");
+    setupPWA();
+    applyTheme(localStorage.getItem("sk_dark") === "1");
     document.getElementById("btn-lang").textContent = `${selectedLang} · Zmień grupę`;
     try {
       const cached = JSON.parse(localStorage.getItem("sk_plan_cache") || "null");
