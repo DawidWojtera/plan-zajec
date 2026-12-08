@@ -1,11 +1,9 @@
 {
   "profile": [
     {
-      "id": "krym-2st-n-2026",
+      "id": "krym-2st-1rok",
       "kierunek": "Kryminologia",
       "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
-      "stopien": "Studia II stopnia",
-      "tryb": "niestacjonarne",
       "rocznik": "I rok (2026/2027)",
       "grupyWspolne": ["F_C"],
       "grupyDziekanskie": [
@@ -30,23 +28,109 @@
       ]
     },
     {
-      "id": "bw-1st-s-2026",
+      "id": "krym-2st-2rok",
+      "kierunek": "Kryminologia",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "rocznik": "II rok (2025/2026)",
+      "grupyWspolne": ["F_C"],
+      "grupyDziekanskie": [
+        { "kod": "C-1", "wzorzec": "C1" },
+        { "kod": "F-1", "wzorzec": "F1" },
+        { "kod": "F-2", "wzorzec": "F2" },
+        { "kod": "F-3", "wzorzec": "F3" },
+        { "kod": "F-4", "wzorzec": "F4" }
+      ],
+      "grupyJezykowe": [],
+      "idGrupa": [
+        19518, 19519, 24632, 24633, 24634, 24635, 24636, 24637, 24626, 24627,
+        24628, 24629, 24630, 22156, 22154, 22155, 23394, 23395, 23396, 23397,
+        23404, 23405, 23406, 23407, 23403, 22977, 22172, 22170, 22169, 24450,
+        24451, 24453, 24452, 24446, 24516, 24449, 24447, 24448, 17519, 17520,
+        17521, 17518, 17522, 17523, 19521, 19529, 19524, 20975, 20981, 20988,
+        23713, 18497, 18493, 18498, 18494, 18505, 18506, 18501, 18502, 19522,
+        19530, 19525, 19523, 19520, 19531, 19533, 20977, 20979, 20982, 20983,
+        23717, 23714, 23715, 23716, 18499, 18495, 18507, 18503, 20987, 20986,
+        19528, 19532, 20980, 20989, 23718, 18504, 18500, 22164, 22163, 22165,
+        22153, 22158, 22157, 22161, 22159, 22160, 22162, 23399, 24620, 23400,
+        23401, 23402, 24621, 24622, 24623, 24624, 23398, 24625
+      ]
+    },
+    {
+      "id": "bw-2st-1rok",
       "kierunek": "Bezpieczeństwo wewnętrzne",
       "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
-      "stopien": "Studia I stopnia",
-      "tryb": "stacjonarne",
       "rocznik": "I rok (2026/2027)",
-      "grupyWspolne": ["A_C"],
+      "grupyWspolne": ["FC"],
       "grupyDziekanskie": [
-        { "kod": "A-1", "wzorzec": "A 1" },
-        { "kod": "A-2", "wzorzec": "A 2" }
+        { "kod": "C-1", "wzorzec": "C 1" },
+        { "kod": "C-2", "wzorzec": "C 2" },
+        { "kod": "F-1", "wzorzec": "F 1" },
+        { "kod": "F-2", "wzorzec": "F 2" },
+        { "kod": "F-3", "wzorzec": "F 3" },
+        { "kod": "F-4", "wzorzec": "F 4" },
+        { "kod": "F-5", "wzorzec": "F 5" }
       ],
       "grupyJezykowe": [
-        { "kod": "ANG1", "lektor": "" },
-        { "kod": "ANG2", "lektor": "" },
-        { "kod": "NIEM1", "lektor": "" }
+        { "kod": "ANG (gr. C)", "lektor": "Tomasz Mazur" },
+        { "kod": "NIEM (gr. C)", "lektor": "Karolina Siejbik" },
+        { "kod": "ANG1 (gr. F)", "lektor": "Tomasz Mazur" },
+        { "kod": "ANG2 (gr. F)", "lektor": "Aleksandra Lewicka" },
+        { "kod": "ANG3 (gr. F)", "lektor": "Monika Rożek" },
+        { "kod": "ANG4 (gr. F)", "lektor": "Karolina Siejbik" },
+        { "kod": "NIEM (gr. F)", "lektor": "Joanna Kempa" },
+        { "kod": "ROS (gr. F)", "lektor": "Iwona Czerlunczakiewicz" }
       ],
-      "idGrupa": []
+      "idGrupa": [
+        25214, 25215, 25093, 25094, 25095, 25096, 25097, 25098, 25099, 17713,
+        19943, 16686, 25092, 25091, 21888, 21889, 25533, 25534, 25527, 25528,
+        25529, 25530, 25532, 25531
+      ]
+    },
+    {
+      "id": "bw-2st-2rok",
+      "kierunek": "Bezpieczeństwo wewnętrzne",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "rocznik": "II rok (2025/2026)",
+      "grupyWspolne": ["cywile"],
+      "grupyDziekanskie": [
+        { "kod": "C-1", "wzorzec": "C 1" },
+        { "kod": "C-2", "wzorzec": "C 2" },
+        { "kod": "F-1", "wzorzec": "F 1" },
+        { "kod": "F-2", "wzorzec": "F 2" },
+        { "kod": "F-3", "wzorzec": "F 3" },
+        { "kod": "F-4", "wzorzec": "F 4" }
+      ],
+      "grupyJezykowe": [
+        { "kod": "ANG A.Andrzejczyk", "lektor": "Agnieszka Andrzejczyk" },
+        { "kod": "ANG A.Lewicka", "lektor": "Aleksandra Lewicka" },
+        { "kod": "ANG A.Wojciechowska/M.Rożek", "lektor": "Monika Rożek" },
+        { "kod": "ANG J.Modrzejewski", "lektor": "Jacek Modrzejewski" },
+        { "kod": "ANG T.Mazur", "lektor": "Tomasz Mazur" },
+        { "kod": "NIEM1 K.Siejbik", "lektor": "Karolina Siejbik" },
+        { "kod": "NIEM2 J.Kempa", "lektor": "Joanna Kempa" }
+      ],
+      "idGrupa": [
+        22047, 22046, 20969, 20968, 22043, 22044, 22045, 18476, 18478, 17585,
+        17586, 17587, 17588, 17598, 23352, 23354, 23351, 23360, 23361, 24641,
+        24640, 24642, 24643, 24644, 24645, 23377, 23378, 23376, 23379, 23380,
+        23381, 24667, 24649, 24648, 24650, 24651, 24156, 21890, 19630, 19631,
+        19632, 18517, 18518, 18519, 20871, 20872, 20873, 22041, 22042, 22040,
+        20963, 20964, 20965, 20966, 20967, 22035, 22036, 22037, 22038, 22039,
+        17580, 17581, 17582, 17583, 17575, 17576, 17577, 17578, 17579, 17584,
+        18485, 18486, 18487, 18488, 18489, 18490, 18491, 19708, 19709, 19710,
+        19711, 19707, 23860, 23861, 24443, 24441, 24433, 24438, 24428, 24429,
+        24445, 24436, 24590, 24440, 24431, 19633, 19634, 19635, 18520, 18521,
+        18522, 20874, 20875, 20876, 22048, 22049, 21039, 21041, 21043, 21044,
+        22051, 22052, 22050, 17599, 17600, 17601, 17602, 17589, 17590, 17603,
+        18481, 18480, 18482, 18483, 18484, 18479, 19715, 19714, 19713, 19712,
+        19716, 23674, 23675, 23676, 23677, 23678, 23679, 18775, 23673, 23672,
+        24653, 24652, 24654, 22616, 22617, 22619, 22618, 22668, 22620, 23929,
+        23931, 23930, 23933, 23932, 23934, 25329, 21376, 21378, 21379, 21377,
+        21380, 21381, 17813, 17774, 18957, 18959, 18958, 20197, 20191, 20231,
+        25661, 17781, 17780, 17778, 17772, 17814, 17776, 17775, 17875, 17777,
+        18921, 18920, 18919, 18918, 18916, 18922, 20193, 20192, 20190, 20194,
+        20208, 23363, 23362, 24647, 24646
+      ]
     }
   ]
 }
