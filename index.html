@@ -170,6 +170,90 @@
         { kod: "ANG3", lektor: "Monika Rożek" }, { kod: "ANG4", lektor: "Tomasz Mazur" },
         { kod: "NIEM1", lektor: "Karolina Siejbik" }, { kod: "NIEM2", lektor: "Joanna Kempa" }
       ]
+    },
+    {
+      id: "krym-2st-2rok",
+      kierunek: "Kryminologia",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "II rok (2025/2026)",
+      grupyWspolne: ["F_C"],
+      grupyDziekanskie: [
+        { kod: "C-1", wzorzec: "C1" }, { kod: "F-1", wzorzec: "F1" },
+        { kod: "F-2", wzorzec: "F2" }, { kod: "F-3", wzorzec: "F3" }, { kod: "F-4", wzorzec: "F4" }
+      ],
+      grupyJezykowe: []
+    },
+    {
+      id: "bw-2st-1rok",
+      kierunek: "Bezpieczeństwo wewnętrzne",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "I rok (2026/2027)",
+      grupyWspolne: ["FC"],
+      grupyDziekanskie: [
+        { kod: "C-1", wzorzec: "C 1" }, { kod: "C-2", wzorzec: "C 2" },
+        { kod: "F-1", wzorzec: "F 1" }, { kod: "F-2", wzorzec: "F 2" },
+        { kod: "F-3", wzorzec: "F 3" }, { kod: "F-4", wzorzec: "F 4" }, { kod: "F-5", wzorzec: "F 5" }
+      ],
+      grupyJezykowe: [
+        { kod: "ANG (gr. C)", lektor: "Tomasz Mazur" }, { kod: "NIEM (gr. C)", lektor: "Karolina Siejbik" },
+        { kod: "ANG1 (gr. F)", lektor: "Tomasz Mazur" }, { kod: "ANG2 (gr. F)", lektor: "Aleksandra Lewicka" },
+        { kod: "ANG3 (gr. F)", lektor: "Monika Rożek" }, { kod: "ANG4 (gr. F)", lektor: "Karolina Siejbik" },
+        { kod: "NIEM (gr. F)", lektor: "Joanna Kempa" }, { kod: "ROS (gr. F)", lektor: "Iwona Czerlunczakiewicz" }
+      ]
+    },
+    {
+      id: "bw-2st-2rok",
+      kierunek: "Bezpieczeństwo wewnętrzne",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "II rok (2025/2026)",
+      grupyWspolne: ["cywile"],
+      grupyDziekanskie: [
+        { kod: "C-1", wzorzec: "C 1" }, { kod: "C-2", wzorzec: "C 2" },
+        { kod: "F-1", wzorzec: "F 1" }, { kod: "F-2", wzorzec: "F 2" },
+        { kod: "F-3", wzorzec: "F 3" }, { kod: "F-4", wzorzec: "F 4" }
+      ],
+      grupyJezykowe: [
+        { kod: "ANG A.Andrzejczyk", lektor: "Agnieszka Andrzejczyk" },
+        { kod: "ANG A.Lewicka", lektor: "Aleksandra Lewicka" },
+        { kod: "ANG A.Wojciechowska/M.Rożek", lektor: "Monika Rożek" },
+        { kod: "ANG J.Modrzejewski", lektor: "Jacek Modrzejewski" },
+        { kod: "ANG T.Mazur", lektor: "Tomasz Mazur" },
+        { kod: "NIEM1 K.Siejbik", lektor: "Karolina Siejbik" },
+        { kod: "NIEM2 J.Kempa", lektor: "Joanna Kempa" }
+      ]
+    },
+    {
+      id: "bw-1st-1rok",
+      kierunek: "Bezpieczeństwo wewnętrzne (I st.)",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "I rok (2026/2027)",
+      grupyWspolne: ["F+C"],
+      grupyDziekanskie: [{ kod: "C-1", wzorzec: "C1" }, { kod: "F-1", wzorzec: "F1" }],
+      grupyJezykowe: [
+        { kod: "ANG1", lektor: "Agnieszka Andrzejczyk" },
+        { kod: "ANG2", lektor: "Tomasz Mazur" }
+      ]
+    },
+    {
+      id: "bw-1st-2rok",
+      kierunek: "Bezpieczeństwo wewnętrzne (I st.)",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "II rok (2025/2026)",
+      grupyWspolne: ["F+C", "wykładowa"],
+      grupyDziekanskie: [{ kod: "C-1", wzorzec: "C1" }, { kod: "F-1", wzorzec: "F1" }],
+      grupyJezykowe: [
+        { kod: "ANG J.Modrzejewski", lektor: "Jacek Modrzejewski" },
+        { kod: "ANG T.Mazur", lektor: "Tomasz Mazur" }
+      ]
+    },
+    {
+      id: "bw-1st-3rok",
+      kierunek: "Bezpieczeństwo wewnętrzne (I st.)",
+      wydzial: "Wydział Bezpieczeństwa i Nauk Prawnych",
+      rocznik: "III rok (2024/2025)",
+      grupyWspolne: ["wykładowa", "wyk."],
+      grupyDziekanskie: [{ kod: "F1+C", wzorzec: "F1+C" }, { kod: "F2+C", wzorzec: "F2+C" }],
+      grupyJezykowe: []
     }
   ];
 
@@ -332,6 +416,7 @@
     const prof = getActiveProfile();
     const deg = getDegreeCode(prof);
     const kName = cleanKierunek(prof.kierunek);
+    document.title = `Strefa: ${kName} (${getDegreeBadge(deg)})`;
     document.getElementById("app-title").textContent = `Strefa: ${kName}`;
     document.getElementById("app-subtitle").textContent = `${getDegreeHeader(deg)} · niestacjonarne · ${prof.rocznik}${userSel.grupa ? ` · Grupa ${userSel.grupa}` : ""}`;
     document.getElementById("btn-profile").textContent = `🎓 ${kName} · ${getDegreeBadge(deg)} (${userSel.grupa || "All"} / ${userSel.jezyk || "—"})`;
