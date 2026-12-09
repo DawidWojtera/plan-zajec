@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:01:07.030520+00:00",
+  "updatedAt": "2026-12-09T13:01:09.304404+00:00",
   "count": 85,
   "zajecia": [
     {
@@ -138,7 +138,7 @@
       "typ": "Ćwiczenia",
       "godziny": 3.0,
       "dydaktyk": "Agnieszka Bonus-Dzięgo",
-      "sala": "2A/113",
+      "sala": "2B/310",
       "temat": "4",
       "status": ""
     },
@@ -194,7 +194,7 @@
       "typ": "Ćwiczenia",
       "godziny": 5.0,
       "dydaktyk": "dr Agnieszka Szołtek",
-      "sala": "1A/113",
+      "sala": "7/SK2",
       "temat": "4,5,6",
       "status": ""
     },
@@ -208,7 +208,7 @@
       "typ": "Ćwiczenia",
       "godziny": 4.0,
       "dydaktyk": "Agnieszka Bonus-Dzięgo",
-      "sala": "1A/200",
+      "sala": "2B/310",
       "temat": "5,6",
       "status": ""
     },
@@ -236,7 +236,7 @@
       "typ": "Ćwiczenia",
       "godziny": 4.0,
       "dydaktyk": "Agnieszka Bonus-Dzięgo",
-      "sala": "1A/113",
+      "sala": "2B/310",
       "temat": "5,6,7",
       "status": "zastępstwo"
     },
