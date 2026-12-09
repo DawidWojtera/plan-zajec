@@ -423,7 +423,7 @@
   }
 
   /* --- FILTROWANIE I GRUPOWANIE ZJAZDÓW --- */
-  function getFiltered() {
+function getFiltered() {
     const prof = getActiveProfile();
     const gObj = (prof.grupyDziekanskie || []).find(g => g.kod === userSel.grupa);
     const lObj = (prof.grupyJezykowe || []).find(l => l.kod === userSel.jezyk);
@@ -443,7 +443,9 @@
       if (!targetWzorzec) return true;
       if (gNorm.includes(targetWzorzec)) return true;
       if (sharedWzorce.some(sw => gNorm.includes(sw))) return true;
-      return !otherWzorce.some(ow => ow && gNorm.includes(ow));
+      if (otherWzorce.some(ow => ow && gNorm.includes(ow))) return false;
+      if (/(?:^|[^A-Z])[FC]\s*\d+\b/.test(gNorm)) return false;
+      return true;
     });
   }
 
