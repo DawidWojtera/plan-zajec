@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Plan II st." />
-  <title>Strefa Studenta II st. — Plan i Zjazdy</title>
+  <meta name="apple-mobile-web-app-title" content="Plan APol" />
+  <title>Strefa Studenta — Plan i Zjazdy</title>
   <style>
     :root {
       --bg: #f1f5f9; --surface: #ffffff; --surface-soft: #f8fafc; --navy: #14213d;
@@ -110,7 +110,7 @@
 <body>
 <div class="container">
   <div class="topbar"><div class="logo-badge">AP</div><h1 id="app-title">Strefa Studenta</h1></div>
-  <div class="subtitle" id="app-subtitle">Studia II stopnia · niestacjonarne</div>
+  <div class="subtitle" id="app-subtitle">Studia niestacjonarne</div>
   <div class="toolbar">
     <button class="pill-btn" id="btn-profile" onclick="openProfileModal()">🎓 Wybierz kierunek i grupę</button>
     <button class="pill-btn" id="btn-share" onclick="copyShareLink()">🔗 Link dla grupy</button>
@@ -128,11 +128,14 @@
   <div class="sync-bar" id="sync-status">Inicjalizacja...</div>
 </div>
 
-<!-- Kreator wyboru kierunku, roku i grupy -->
+<!-- Kreator wyboru stopnia, kierunku, roku i grupy -->
 <div class="modal-backdrop" id="profile-modal">
   <div class="modal">
     <h2 style="margin-bottom:4px;">Konfiguracja planu</h2>
-    <p class="subtitle">Studia niestacjonarne II stopnia · Wybierz kierunek, rok i grupę.</p>
+    <p class="subtitle">Studia niestacjonarne · Wybierz stopień, kierunek, rok i grupę.</p>
+
+    <label class="form-label">Stopień studiów</label>
+    <select class="form-select" id="sel-stopien" onchange="onStopienChange()"></select>
 
     <label class="form-label">Kierunek studiów</label>
     <select class="form-select" id="sel-kierunek" onchange="onKierunekChange()"></select>
@@ -205,6 +208,12 @@
   const toTodayMs = (t, now) => { const [h, m] = t.split(":").map(Number); return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0).getTime(); };
   const fmtShort = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 
+  const getDegreeCode = p => String(p.stopien || (/-1st-/i.test(p.id) ? "1" : "2"));
+  const getDegreeOptionLabel = code => code === "1" ? "I stopień (licencjackie)" : "II stopień (magisterskie)";
+  const getDegreeBadge = code => code === "1" ? "I st." : "II st.";
+  const getDegreeHeader = code => code === "1" ? "Studia I stopnia" : "Studia II stopnia";
+  const cleanKierunek = name => (name || "").replace(/\s*\((I|II)\s*st\.?\)\s*/gi, "").trim();
+
   function fmtDur(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     return h > 0 ? `${h} godz. ${String(m).padStart(2, "0")} min ${String(sec).padStart(2, "0")} s` : `${m} min ${String(sec).padStart(2, "0")} s`;
@@ -232,7 +241,7 @@
       const iconUrl = c.toDataURL("image/png");
       const appleIcon = document.createElement("link"); appleIcon.rel = "apple-touch-icon"; appleIcon.href = iconUrl;
       document.head.appendChild(appleIcon);
-      const manifest = { name: "Strefa Studenta II st.", short_name: "Plan II st.", start_url: "./", scope: "./", display: "standalone", background_color: "#0b1120", theme_color: "#14213d", icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
+      const manifest = { name: "Strefa Studenta APol", short_name: "Plan APol", start_url: "./", scope: "./", display: "standalone", background_color: "#0b1120", theme_color: "#14213d", icons: [{ src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }] };
       const link = document.createElement("link"); link.rel = "manifest"; link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
       document.head.appendChild(link);
     } catch (e) {}
@@ -251,16 +260,28 @@
   /* --- KREATOR WYBORU PROFILU --- */
   function openProfileModal() {
     const prof = getActiveProfile();
-    const kierunki = [...new Set(profilesConfig.map(p => p.kierunek))];
-    const selK = document.getElementById("sel-kierunek");
-    selK.innerHTML = kierunki.map(k => `<option value="${k}" ${k === prof.kierunek ? "selected" : ""}>${k}</option>`).join("");
-    onKierunekChange(prof);
+    const activeDeg = getDegreeCode(prof);
+    const availableDegrees = [...new Set(profilesConfig.map(getDegreeCode))].sort();
+    const selS = document.getElementById("sel-stopien");
+    selS.innerHTML = availableDegrees.map(deg => `<option value="${deg}" ${deg === activeDeg ? "selected" : ""}>${getDegreeOptionLabel(deg)}</option>`).join("");
+    onStopienChange(prof);
     document.getElementById("profile-modal").classList.add("open");
   }
 
+  function onStopienChange(prefProf = null) {
+    const deg = document.getElementById("sel-stopien").value;
+    const byDegree = profilesConfig.filter(p => getDegreeCode(p) === deg);
+    const kierunki = [...new Set(byDegree.map(p => cleanKierunek(p.kierunek)))];
+    const targetK = prefProf ? cleanKierunek(prefProf.kierunek) : kierunki[0];
+    const selK = document.getElementById("sel-kierunek");
+    selK.innerHTML = kierunki.map(k => `<option value="${k}" ${k === targetK ? "selected" : ""}>${k}</option>`).join("");
+    onKierunekChange(prefProf);
+  }
+
   function onKierunekChange(prefProf = null) {
+    const deg = document.getElementById("sel-stopien").value;
     const k = document.getElementById("sel-kierunek").value;
-    const matching = profilesConfig.filter(p => p.kierunek === k);
+    const matching = profilesConfig.filter(p => getDegreeCode(p) === deg && cleanKierunek(p.kierunek) === k);
     const selR = document.getElementById("sel-rocznik");
     const targetId = prefProf ? prefProf.id : (matching[0] && matching[0].id);
     selR.innerHTML = matching.map(p => `<option value="${p.id}" ${p.id === targetId ? "selected" : ""}>${p.rocznik}</option>`).join("");
@@ -309,9 +330,11 @@
 
   function updateHeaderUI() {
     const prof = getActiveProfile();
-    document.getElementById("app-title").textContent = `Strefa: ${prof.kierunek}`;
-    document.getElementById("app-subtitle").textContent = `Studia II stopnia · niestacjonarne · ${prof.rocznik}${userSel.grupa ? ` · Grupa ${userSel.grupa}` : ""}`;
-    document.getElementById("btn-profile").textContent = `🎓 ${prof.kierunek} (${userSel.grupa || "All"} / ${userSel.jezyk || "—"})`;
+    const deg = getDegreeCode(prof);
+    const kName = cleanKierunek(prof.kierunek);
+    document.getElementById("app-title").textContent = `Strefa: ${kName}`;
+    document.getElementById("app-subtitle").textContent = `${getDegreeHeader(deg)} · niestacjonarne · ${prof.rocznik}${userSel.grupa ? ` · Grupa ${userSel.grupa}` : ""}`;
+    document.getElementById("btn-profile").textContent = `🎓 ${kName} · ${getDegreeBadge(deg)} (${userSel.grupa || "All"} / ${userSel.jezyk || "—"})`;
   }
 
   /* --- FILTROWANIE I GRUPOWANIE ZJAZDÓW --- */
@@ -447,6 +470,8 @@
 
   function renderStart(classes, zjazdy) {
     const prof = getActiveProfile();
+    const deg = getDegreeCode(prof);
+    const kName = cleanKierunek(prof.kierunek);
     const todayIso = getLocalIso();
     const isZjazdToday = zjazdy.some(z => z.dates.includes(todayIso));
 
@@ -477,7 +502,7 @@
     ` : `<div class="card">Brak zajęć w planie dla wybranej grupy.</div>`;
 
     return `
-      <div class="card faculty-card"><div class="crest">🛡️</div><div><div style="font-weight:800;font-size:15px;">${prof.wydzial || "Akademia Policji w Szczytnie"}</div><div class="lesson-meta">Kierunek: ${prof.kierunek} · Studia II stopnia (niestacjonarne) · ${prof.rocznik}</div></div></div>
+      <div class="card faculty-card"><div class="crest">🛡️</div><div><div style="font-weight:800;font-size:15px;">${prof.wydzial || "Akademia Policji w Szczytnie"}</div><div class="lesson-meta">Kierunek: ${kName} · ${getDegreeHeader(deg)} (niestacjonarne) · ${prof.rocznik}</div></div></div>
       ${liveHtml}
       ${zHtml}`;
   }
@@ -542,7 +567,7 @@
   }
 
   function exportICS() {
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Studenta II st.//PL"];
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Strefa Studenta//PL"];
     getFiltered().forEach((c, i) => {
       lines.push("BEGIN:VEVENT", `UID:apol-${i}-${c.data}@plan`, `DTSTART:${c.data.replace(/-/g, "")}T${c.od.replace(":", "")}00`, `DTEND:${c.data.replace(/-/g, "")}T${c.do.replace(":", "")}00`, `SUMMARY:${c.przedmiot}`, `LOCATION:${c.sala}`, "END:VEVENT");
     });
@@ -627,4 +652,3 @@
 </script>
 </body>
 </html>
-<!-- KONIEC PLIKU -->
