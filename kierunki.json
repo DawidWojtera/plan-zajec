@@ -7,6 +7,7 @@
       "rocznik": "I rok (2026/2027)",
       "grupyWspolne": ["F_C"],
       "grupyDziekanskie": [
+        { "kod": "C-1", "wzorzec": "C 1" },
         { "kod": "F-1", "wzorzec": "F 1" },
         { "kod": "F-2", "wzorzec": "F 2" },
         { "kod": "F-3", "wzorzec": "F 3" },
