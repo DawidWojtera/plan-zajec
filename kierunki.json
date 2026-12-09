@@ -131,6 +131,71 @@
         18921, 18920, 18919, 18918, 18916, 18922, 20193, 20192, 20190, 20194,
         20208, 23363, 23362, 24647, 24646
       ]
+    },
+    {
+      "id": "bw-1st-1rok",
+      "kierunek": "Bezpieczeństwo wewnętrzne (I st.)",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "rocznik": "I rok (2026/2027)",
+      "grupyWspolne": ["F+C"],
+      "grupyDziekanskie": [
+        { "kod": "C-1", "wzorzec": "C1" },
+        { "kod": "F-1", "wzorzec": "F1" }
+      ],
+      "grupyJezykowe": [
+        { "kod": "ANG1", "lektor": "Agnieszka Andrzejczyk" },
+        { "kod": "ANG2", "lektor": "Tomasz Mazur" }
+      ],
+      "idGrupa": [
+        22591, 22590, 22588, 25125, 22589, 25124, 22587, 23737, 23736, 23735,
+        25123, 16702, 17727, 25122, 22334, 25121, 18784, 19938, 21259, 22331,
+        23702, 25120, 25119, 25283, 25284
+      ]
+    },
+    {
+      "id": "bw-1st-2rok",
+      "kierunek": "Bezpieczeństwo wewnętrzne (I st.)",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "rocznik": "II rok (2025/2026)",
+      "grupyWspolne": ["F+C", "wykładowa"],
+      "grupyDziekanskie": [
+        { "kod": "C-1", "wzorzec": "C1" },
+        { "kod": "F-1", "wzorzec": "F1" }
+      ],
+      "grupyJezykowe": [
+        { "kod": "ANG J.Modrzejewski", "lektor": "Jacek Modrzejewski" },
+        { "kod": "ANG T.Mazur", "lektor": "Tomasz Mazur" }
+      ],
+      "idGrupa": [
+        17617, 19576, 19577, 19584, 19585, 20891, 20892, 22020, 22021, 17616,
+        18508, 18509, 22026, 22028, 22027, 19590, 19591, 20879, 20880, 20885,
+        20886, 24656, 23343, 23344, 24655, 24657, 23341, 23340, 23342, 19578,
+        19579, 19592, 19593, 20883, 20884, 16978, 16979, 17618, 17619, 19586,
+        19587, 20881, 20882, 20889, 20890, 18510, 18511, 22022, 22023, 22029,
+        22030, 22031, 17620, 20893, 18512, 23701, 23700, 23699, 19580, 19581,
+        19588, 19594, 19589, 20877, 20878, 20887, 20888, 22024, 22025, 22032,
+        22033, 22034, 24139, 24136
+      ]
+    },
+    {
+      "id": "bw-1st-3rok",
+      "kierunek": "Bezpieczeństwo wewnętrzne (I st.)",
+      "wydzial": "Wydział Bezpieczeństwa i Nauk Prawnych",
+      "rocznik": "III rok (2024/2025)",
+      "grupyWspolne": ["wykładowa", "wyk."],
+      "grupyDziekanskie": [
+        { "kod": "F1+C", "wzorzec": "F1+C" },
+        { "kod": "F2+C", "wzorzec": "F2+C" }
+      ],
+      "grupyJezykowe": [],
+      "idGrupa": [
+        19595, 19596, 20903, 20904, 20896, 20897, 20898, 22086, 22087, 22088,
+        24661, 24662, 24663, 24665, 24666, 24664, 20899, 20900, 22084, 22085,
+        23323, 23322, 18513, 18514, 22092, 22093, 23318, 23316, 23317, 23315,
+        24659, 24660, 24658, 19597, 19598, 20901, 20902, 20894, 20895, 18515,
+        18516, 22089, 23319, 22091, 23320, 22090, 23321, 24580, 22329, 22332,
+        22333, 19913
+      ]
     }
   ]
 }
