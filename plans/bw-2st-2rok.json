@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T06:28:02.076650+00:00",
+  "updatedAt": "2026-12-09T13:01:06.904744+00:00",
   "count": 401,
   "zajecia": [
     {
@@ -1761,10 +1761,10 @@
       "przedmiot": "Psychologia w sytuacji zagrożenia",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "dr Magdalena Marzec-Kubicka",
+      "dydaktyk": "Anna Królikowska",
       "sala": "1A/100",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23675,
@@ -1817,10 +1817,10 @@
       "przedmiot": "Psychologia w sytuacji zagrożenia",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "dr Magdalena Marzec-Kubicka",
+      "dydaktyk": "Anna Królikowska",
       "sala": "1A/100",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23677,
@@ -1859,10 +1859,10 @@
       "przedmiot": "Psychologia w sytuacji zagrożenia",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "dr Magdalena Marzec-Kubicka",
+      "dydaktyk": "Anna Królikowska",
       "sala": "1A/100",
       "temat": "2,3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23678,
@@ -2097,10 +2097,10 @@
       "przedmiot": "Psychologia w sytuacji zagrożenia",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "dr Magdalena Marzec-Kubicka",
+      "dydaktyk": "Anna Królikowska",
       "sala": "1A/100",
       "temat": "3,4",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23676,
