@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:01:09.304404+00:00",
+  "updatedAt": "2026-12-11T13:01:07.067662+00:00",
   "count": 85,
   "zajecia": [
     {
@@ -110,7 +110,7 @@
       "typ": "Ćwiczenia",
       "godziny": 5.0,
       "dydaktyk": "dr Jacek Rosa",
-      "sala": "1A/113",
+      "sala": "2B/110",
       "temat": "2,3,4,5,6",
       "status": ""
     },
