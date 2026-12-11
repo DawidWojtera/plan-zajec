@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T09:01:09.173985+00:00",
+  "updatedAt": "2026-12-11T11:01:14.304601+00:00",
   "count": 90,
   "zajecia": [
     {
@@ -1019,7 +1019,7 @@
       "przedmiot": "Technika kryminalistyczna",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Mariusz Mikulski",
+      "dydaktyk": "Dariusz Mazurek",
       "sala": "2B/205",
       "temat": "2,4",
       "status": ""
@@ -1173,7 +1173,7 @@
       "przedmiot": "Technika kryminalistyczna",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Daniel Bałdyga",
+      "dydaktyk": "dr hab. Krzysztof Idzik",
       "sala": "2B/205",
       "temat": "2,4",
       "status": ""
