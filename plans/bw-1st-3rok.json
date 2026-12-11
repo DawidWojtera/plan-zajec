@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:01:11.721138+00:00",
+  "updatedAt": "2026-12-11T09:01:09.173985+00:00",
   "count": 90,
   "zajecia": [
     {
@@ -768,7 +768,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "Daniel Bałdyga",
-      "sala": "2B/205",
+      "sala": "PCA-B/322",
       "temat": "2",
       "status": ""
     },
@@ -795,7 +795,7 @@
       "przedmiot": "Technika kryminalistyczna",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Daniel Bałdyga",
+      "dydaktyk": "Arkadiusz Błaszczuk",
       "sala": "2B/205",
       "temat": "2",
       "status": ""
