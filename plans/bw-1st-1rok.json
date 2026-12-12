@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T13:01:07.067662+00:00",
+  "updatedAt": "2026-12-12T13:01:07.235767+00:00",
   "count": 85,
   "zajecia": [
     {
@@ -166,7 +166,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "dr Tomasz Łachacz",
-      "sala": "2A/113",
+      "sala": "11/114",
       "temat": "1,2",
       "status": ""
     },
