@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:01:02.693392+00:00",
+  "updatedAt": "2026-12-14T13:01:02.903600+00:00",
   "count": 179,
   "zajecia": [
     {
@@ -180,7 +180,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "dr Robert Ostaszewski",
-      "sala": "2B/108",
+      "sala": "2B/405",
       "temat": "1,2",
       "status": ""
     },
@@ -264,7 +264,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "dr Robert Ostaszewski",
-      "sala": "2B/108",
+      "sala": "2B/405",
       "temat": "1,2",
       "status": ""
     },
