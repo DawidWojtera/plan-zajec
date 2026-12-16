@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T13:01:02.903600+00:00",
+  "updatedAt": "2026-12-16T09:01:02.961022+00:00",
   "count": 179,
   "zajecia": [
     {
@@ -473,10 +473,10 @@
       "przedmiot": "Zarządzanie kryzysowe w administracji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "dr Robert Ostaszewski",
+      "dydaktyk": "Piotr Jędrys",
       "sala": "2B/108",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24622,
@@ -571,10 +571,10 @@
       "przedmiot": "Zarządzanie kryzysowe w administracji",
       "typ": "Wykład",
       "godziny": 2.0,
-      "dydaktyk": "dr Robert Ostaszewski",
+      "dydaktyk": "Piotr Jędrys",
       "sala": "11/AULA-A",
       "temat": "4,5",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24446,
