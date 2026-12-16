@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:01:09.438112+00:00",
+  "updatedAt": "2026-12-16T13:01:11.266571+00:00",
   "count": 118,
   "zajecia": [
     {
@@ -1029,10 +1029,10 @@
       "grupa": "szbwc2025_C1",
       "data": "2027-01-16",
       "od": "17:05",
-      "do": "18:45",
+      "do": "17:50",
       "przedmiot": "Prawo wykroczeń",
       "typ": "Ćwiczenia",
-      "godziny": 2.0,
+      "godziny": 1.0,
       "dydaktyk": "dr Przemysław Tarwacki",
       "sala": "2A/113",
       "temat": "2",
@@ -1042,11 +1042,11 @@
       "idGrupa": 23701,
       "grupa": "szbwc2025_C1",
       "data": "2027-01-16",
-      "od": "19:50",
+      "od": "18:55",
       "do": "20:35",
       "przedmiot": "Prawo wykroczeń",
       "typ": "Ćwiczenia",
-      "godziny": 1.0,
+      "godziny": 2.0,
       "dydaktyk": "dr Przemysław Tarwacki",
       "sala": "2A/113",
       "temat": "2",
