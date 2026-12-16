@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T07:01:09.437123+00:00",
+  "updatedAt": "2026-12-16T09:01:09.438112+00:00",
   "count": 118,
   "zajecia": [
     {
@@ -599,10 +599,10 @@
       "przedmiot": "Zarządzanie kryzysowe",
       "typ": "Wykład",
       "godziny": 2.0,
-      "dydaktyk": "dr Robert Ostaszewski",
+      "dydaktyk": "Piotr Jędrys",
       "sala": "2A/300",
       "temat": "8",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23700,
