@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T11:01:02.685278+00:00",
+  "updatedAt": "2026-12-16T13:01:04.386982+00:00",
   "count": 179,
   "zajecia": [
     {
@@ -1005,10 +1005,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Magdalena Białczak",
       "sala": "1A/113",
       "temat": "2",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23714,
@@ -1117,10 +1117,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Magdalena Białczak",
       "sala": "1A/113",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24627,
@@ -1243,10 +1243,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Ewa Duda",
       "sala": "2A/313",
       "temat": "4",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23717,
@@ -1327,10 +1327,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Ewa Duda",
       "sala": "2A/313",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24620,
@@ -1369,10 +1369,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Ewa Duda",
       "sala": "2A/313",
       "temat": "4",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23714,
@@ -1425,10 +1425,10 @@
       "przedmiot": "Prawo konstytucyjne",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Kamil Samiczak",
+      "dydaktyk": "Ewa Duda",
       "sala": "2A/313",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23716,
