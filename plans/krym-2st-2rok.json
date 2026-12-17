@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T13:01:04.386982+00:00",
+  "updatedAt": "2026-12-17T07:01:03.362383+00:00",
   "count": 179,
   "zajecia": [
     {
@@ -277,10 +277,10 @@
       "przedmiot": "Zarządzanie kryzysowe w administracji",
       "typ": "Wykład",
       "godziny": 2.0,
-      "dydaktyk": "dr Robert Ostaszewski",
+      "dydaktyk": "Maciej Brocki",
       "sala": "11/AULA-A",
       "temat": "3,4",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24627,
