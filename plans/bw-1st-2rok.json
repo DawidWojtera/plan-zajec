@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T01:01:09.172770+00:00",
+  "updatedAt": "2026-12-17T09:01:08.253027+00:00",
   "count": 117,
   "zajecia": [
     {
@@ -586,7 +586,7 @@
       "typ": "Wykład",
       "godziny": 2.0,
       "dydaktyk": "Piotr Jędrys",
-      "sala": "2A/300",
+      "sala": "11/AULA-A",
       "temat": "8",
       "status": "zastępstwo"
     },
