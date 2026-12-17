@@ -1,21 +1,7 @@
 {
-  "updatedAt": "2026-12-16T13:01:11.266571+00:00",
-  "count": 118,
+  "updatedAt": "2026-12-17T01:01:09.172770+00:00",
+  "count": 117,
   "zajecia": [
-    {
-      "idGrupa": 23699,
-      "grupa": "szbwpc2025_F+C wykładowa",
-      "data": "2026-12-02",
-      "od": "16:10",
-      "do": "20:35",
-      "przedmiot": "Ochrona osób, mienia, obiektów i obszarów",
-      "typ": "Wykład - KNO",
-      "godziny": 5.0,
-      "dydaktyk": "dr Karolina Micek-Cybulska",
-      "sala": "KNO / Online",
-      "temat": "6,7,8",
-      "status": ""
-    },
     {
       "idGrupa": 23699,
       "grupa": "szbwpc2025_F+C wykładowa",
