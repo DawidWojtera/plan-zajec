@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T13:01:07.516636+00:00",
+  "updatedAt": "2026-12-18T09:01:09.687910+00:00",
   "count": 401,
   "zajecia": [
     {
@@ -641,7 +641,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Krzysztof Niedźwiedzki",
+      "dydaktyk": "Łukasz Wilczyński",
       "sala": "PCA-B/304",
       "temat": "1",
       "status": ""
@@ -655,7 +655,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Łukasz Wilczyński",
+      "dydaktyk": "Bożena Piersa",
       "sala": "PCA-B/316",
       "temat": "1,2",
       "status": ""
@@ -697,7 +697,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Łukasz Wilczyński",
+      "dydaktyk": "Bożena Piersa",
       "sala": "PCA-B/313",
       "temat": "1",
       "status": ""
@@ -711,7 +711,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Krzysztof Niedźwiedzki",
+      "dydaktyk": "Łukasz Wilczyński",
       "sala": "PCA-B/304",
       "temat": "1",
       "status": ""
