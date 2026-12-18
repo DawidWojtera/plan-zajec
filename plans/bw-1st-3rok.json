@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:01:10.118423+00:00",
+  "updatedAt": "2026-12-18T11:01:15.598331+00:00",
   "count": 72,
   "zajecia": [
     {
@@ -837,10 +837,10 @@
       "przedmiot": "Bezpieczeństwo państwa w warunkach niepewności",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Radosław Kusiak",
+      "dydaktyk": "Mariusz Wiatr",
       "sala": "PCA-B/205",
       "temat": "4",
-      "status": "zastępstwo"
+      "status": ""
     },
     {
       "idGrupa": 24659,
@@ -907,10 +907,10 @@
       "przedmiot": "Bezpieczeństwo państwa w warunkach niepewności",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Konrad Karczmarczyk",
+      "dydaktyk": "Joanna Burakiewicz",
       "sala": "PCA-B/205",
       "temat": "4",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 22333,
