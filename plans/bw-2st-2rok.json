@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T11:01:09.427807+00:00",
+  "updatedAt": "2026-12-18T13:01:06.566912+00:00",
   "count": 401,
   "zajecia": [
     {
@@ -642,7 +642,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "Łukasz Wilczyński",
-      "sala": "PCA-B/304",
+      "sala": "PCA-B/316",
       "temat": "1",
       "status": ""
     },
@@ -656,7 +656,7 @@
       "typ": "Ćwiczenia",
       "godziny": 4.0,
       "dydaktyk": "Bożena Piersa",
-      "sala": "PCA-B/316",
+      "sala": "PCA-B/304",
       "temat": "1,2",
       "status": ""
     },
@@ -698,7 +698,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "Bożena Piersa",
-      "sala": "PCA-B/313",
+      "sala": "PCA-B/304",
       "temat": "1",
       "status": ""
     },
@@ -712,7 +712,7 @@
       "typ": "Ćwiczenia",
       "godziny": 2.0,
       "dydaktyk": "Łukasz Wilczyński",
-      "sala": "PCA-B/304",
+      "sala": "PCA-B/316",
       "temat": "1",
       "status": ""
     },
