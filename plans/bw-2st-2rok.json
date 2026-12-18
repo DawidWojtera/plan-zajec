@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:01:06.566912+00:00",
+  "updatedAt": "2026-12-18T15:01:06.761201+00:00",
   "count": 401,
   "zajecia": [
     {
@@ -2223,8 +2223,8 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Bożena Piersa",
-      "sala": "PCA-B/103",
+      "dydaktyk": "Łukasz Wilczyński",
+      "sala": "PCA-B/313",
       "temat": "3",
       "status": ""
     },
@@ -2363,7 +2363,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Bożena Piersa",
+      "dydaktyk": "Łukasz Wilczyński",
       "sala": "PCA-B/316",
       "temat": "3",
       "status": ""
