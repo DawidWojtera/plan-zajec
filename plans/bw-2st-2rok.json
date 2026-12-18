@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T09:01:09.687910+00:00",
+  "updatedAt": "2026-12-18T11:01:09.427807+00:00",
   "count": 401,
   "zajecia": [
     {
@@ -1873,7 +1873,7 @@
       "przedmiot": "Służba kontrterrorystyczna i działania bojowe  Policji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Konrad Karczmarczyk",
+      "dydaktyk": "Mariusz Wiatr",
       "sala": "PCA-B/103",
       "temat": "1",
       "status": ""
@@ -1915,7 +1915,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 3.0,
-      "dydaktyk": "Paweł Pomierski",
+      "dydaktyk": "Łukasz Wilczyński",
       "sala": "PCA-B/304",
       "temat": "2,3",
       "status": ""
@@ -1943,7 +1943,7 @@
       "przedmiot": "Służba kontrterrorystyczna i działania bojowe  Policji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Konrad Karczmarczyk",
+      "dydaktyk": "Damian Gładek",
       "sala": "PCA-B/103",
       "temat": "1",
       "status": ""
@@ -1985,7 +1985,7 @@
       "przedmiot": "Służba kontrterrorystyczna i działania bojowe  Policji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Konrad Karczmarczyk",
+      "dydaktyk": "Damian Gładek",
       "sala": "PCA-B/103",
       "temat": "2,3",
       "status": ""
@@ -2083,7 +2083,7 @@
       "przedmiot": "Cyberprzestępczość",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Paweł Pomierski",
+      "dydaktyk": "Łukasz Wilczyński",
       "sala": "PCA-B/316",
       "temat": "3",
       "status": ""
@@ -2265,10 +2265,10 @@
       "przedmiot": "Służba kontrterrorystyczna i działania bojowe  Policji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Konrad Karczmarczyk",
+      "dydaktyk": "Joanna Burakiewicz",
       "sala": "PCA-B/105",
       "temat": "2,3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23679,
