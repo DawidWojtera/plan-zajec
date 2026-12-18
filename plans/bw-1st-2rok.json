@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T01:01:09.807454+00:00",
+  "updatedAt": "2026-12-18T11:01:12.827627+00:00",
   "count": 113,
   "zajecia": [
     {
@@ -1145,10 +1145,10 @@
       "przedmiot": "Bezpieczeństwo państwa w warunkach społeczeństwa informacyjnego",
       "typ": "Ćwiczenia",
       "godziny": 4.0,
-      "dydaktyk": "Radosław Kusiak",
+      "dydaktyk": "Joanna Burakiewicz",
       "sala": "PCA-B/103",
       "temat": "3",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 23701,
@@ -1313,7 +1313,7 @@
       "przedmiot": "Bezpieczeństwo państwa w warunkach społeczeństwa informacyjnego",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Radosław Kusiak",
+      "dydaktyk": "Mariusz Wiatr",
       "sala": "PCA-B/103",
       "temat": "4",
       "status": ""
@@ -1341,7 +1341,7 @@
       "przedmiot": "Bezpieczeństwo państwa w warunkach społeczeństwa informacyjnego",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Radosław Kusiak",
+      "dydaktyk": "Mariusz Wiatr",
       "sala": "PCA-B/103",
       "temat": "4",
       "status": ""
