@@ -60,7 +60,11 @@
     .progress-labels { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 5px; font-variant-numeric: tabular-nums; }
     .next-up-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 13px; }
     .canteen-card { background: linear-gradient(135deg, #14213d 0%, #1e3a8a 100%); color: #fff; border: none; }
-    .countdown { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 6px; }
+    .countdown { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 4px; }
+    .meal-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.16); }
+    .meal-chip { background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+    .meal-chip.active { background: rgba(255,255,255,0.28); font-weight: 800; }
+    .meal-chip.past { opacity: 0.5; text-decoration: line-through; }
     .zjazd-banner { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border: none; position: relative; }
     .badge-live { position: absolute; top: 16px; right: 16px; background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
 
@@ -121,7 +125,7 @@
   <div class="subtitle" id="app-subtitle">Studia niestacjonarne</div>
   <div class="toolbar">
     <button class="pill-btn" id="btn-profile" onclick="openProfileModal()">🎓 Wybierz kierunek i grupę</button>
-    <button class="pill-btn install-btn" id="btn-install" onclick="triggerAndroidInstall()">📲 Zainstaluj</button>
+    <button class="pill-btn install-btn" id="btn-install" onclick="handleInstallClick()">📲 Zainstaluj</button>
     <button class="pill-btn" id="btn-share" onclick="copyShareLink()">🔗 Link dla grupy</button>
     <button class="pill-btn" onclick="exportICS()">📅 .ics</button>
     <button class="pill-btn" onclick="window.print()">🖨️ PDF</button>
@@ -144,6 +148,23 @@
     <div style="opacity:.9;">Stuknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę), a następnie wybierz <strong>Do ekranu początkowego</strong>.</div>
   </div>
   <button class="ios-banner-close" onclick="dismissIosBanner()" aria-label="Zamknij">✕</button>
+</div>
+
+<!-- Okno instrukcji instalacji dla iOS -->
+<div class="modal-backdrop" id="ios-install-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal">
+    <h2 style="margin-bottom:6px;">Instalacja na iPhonie</h2>
+    <p class="subtitle" id="ios-inapp-warn" style="display:none;color:var(--warning);font-weight:700;">
+      Otwarto link wewnątrz komunikatora. Najpierw otwórz stronę w przeglądarce Safari, inaczej opcja instalacji nie będzie dostępna.
+    </p>
+    <p style="font-size:14px;margin-bottom:10px;">Apple wymaga ręcznego dodania skrótu (zajmuje to 10 sekund):</p>
+    <ol style="font-size:14px;padding-left:20px;margin-bottom:14px;line-height:1.6;">
+      <li>Stuknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę; w nowszym Safari ukryta pod <strong>•••</strong> obok paska adresu).</li>
+      <li>Przewiń listę w dół i wybierz <strong>Do ekranu początkowego</strong>.</li>
+      <li>Zostaw włączoną opcję <strong>Otwórz jako aplikację webową</strong> i stuknij <strong>Dodaj</strong>.</li>
+    </ol>
+    <button class="primary-btn" onclick="document.getElementById('ios-install-modal').classList.remove('open')">Rozumiem</button>
+  </div>
 </div>
 
 <!-- Kreator wyboru stopnia, kierunku, roku i grupy -->
@@ -309,7 +330,8 @@
   const isKNO = c => /kno|online/i.test(`${c.typ || ""} ${c.sala || ""} ${c.przedmiot || ""}`);
   const getCardClass = c => isKNO(c) ? "type-kno" : (/wykład/i.test(c.typ || "") ? "type-wyklad" : "type-cwiczenia");
   const getLocalIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const toTodayMs = (t, now) => { const [h, m] = t.split(":").map(Number); return new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0).getTime(); };
+  const toDayMs = (t, baseDate) => { const [h, m] = t.split(":").map(Number); return new Date(baseDate.getFullYear(), baseDate.getMonth(), baseDate.getDate(), h, m, 0).getTime(); };
+  const toTodayMs = (t, now) => toDayMs(t, now);
   const fmtShort = iso => `${iso.slice(8, 10)}.${iso.slice(5, 7)}`;
 
   const getDegreeCode = p => String(p.stopien || (/-1st-/i.test(p.id) ? "1" : "2"));
@@ -318,9 +340,18 @@
   const getDegreeHeader = code => code === "1" ? "Studia I stopnia" : "Studia II stopnia";
   const cleanKierunek = name => (name || "").replace(/\s*\((I|II)\s*st\.?\)\s*/gi, "").trim();
 
+  const isIOSDevice = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isInAppBrowser = () => /FBAN|FBAV|Instagram|WhatsApp|Messenger/i.test(navigator.userAgent);
+
   function fmtDur(ms) {
     const s = Math.max(0, Math.ceil(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
     return h > 0 ? `${h} godz. ${String(m).padStart(2, "0")} min ${String(sec).padStart(2, "0")} s` : `${m} min ${String(sec).padStart(2, "0")} s`;
+  }
+
+  function fmtClock(ms) {
+    const rem = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(rem / 3600), m = Math.floor((rem % 3600) / 60), s = rem % 60;
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   }
 
   function fmtDay(iso) {
@@ -338,32 +369,41 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const installBtn = document.getElementById("btn-install");
+
     window.addEventListener("beforeinstallprompt", e => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const btn = document.getElementById("btn-install");
-      if (btn) btn.style.display = "inline-flex";
+      if (installBtn) installBtn.style.display = "inline-flex";
     });
     window.addEventListener("appinstalled", () => {
       deferredInstallPrompt = null;
-      const btn = document.getElementById("btn-install");
-      if (btn) btn.style.display = "none";
+      if (installBtn) installBtn.style.display = "none";
     });
 
-    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isIOS && !isStandalone && localStorage.getItem("sk_ios_banner_closed") !== "1") {
-      document.getElementById("ios-install-banner")?.classList.add("visible");
+    if (isIOSDevice() && !isStandalone) {
+      if (installBtn) installBtn.style.display = "inline-flex";
+      if (localStorage.getItem("sk_ios_banner_closed") !== "1") {
+        document.getElementById("ios-install-banner")?.classList.add("visible");
+      }
     }
   }
 
-  async function triggerAndroidInstall() {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    const btn = document.getElementById("btn-install");
-    if (btn) btn.style.display = "none";
+  async function handleInstallClick() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("btn-install");
+      if (btn) btn.style.display = "none";
+      return;
+    }
+    if (isIOSDevice()) {
+      const warn = document.getElementById("ios-inapp-warn");
+      if (warn) warn.style.display = isInAppBrowser() ? "block" : "none";
+      document.getElementById("ios-install-modal")?.classList.add("open");
+    }
   }
 
   function dismissIosBanner() {
@@ -507,7 +547,78 @@
     return res;
   }
 
-  /* --- WIDŻETY NA ŻYWO --- */
+  /* --- WIDŻETY NA ŻYWO I STOŁÓWKA --- */
+  function getMealsForDay(dayOfWeek) {
+    if (dayOfWeek === 0) {
+      return [
+        { name: "Śniadanie", start: "07:30", end: "08:30" },
+        { name: "Obiad", start: "13:00", end: "14:30" }
+      ];
+    }
+    if (dayOfWeek === 6) {
+      return [
+        { name: "Śniadanie", start: "06:30", end: "08:00" },
+        { name: "Obiad", start: "12:15", end: "15:00" },
+        { name: "Kolacja", start: "18:00", end: "19:30" }
+      ];
+    }
+    return [
+      { name: "Śniadanie", start: "06:30", end: "08:00" },
+      { name: "Obiad", start: "12:15", end: "15:00" }
+    ];
+  }
+
+  function buildCanteenHtml(zjazdy = []) {
+    const now = new Date();
+    const nowMs = now.getTime();
+    const meals = getMealsForDay(now.getDay());
+
+    const active = meals.find(m => nowMs >= toDayMs(m.start, now) && nowMs < toDayMs(m.end, now));
+    const next = !active ? meals.find(m => nowMs < toDayMs(m.start, now)) : null;
+
+    let mainHtml = "";
+    if (active) {
+      const endMs = toDayMs(active.end, now);
+      mainHtml = `
+        <div style="font-weight:800;font-size:17px;">${active.name}</div>
+        <div style="font-size:13px;opacity:.85;">Dzisiaj · ${active.start}–${active.end}</div>
+        <div style="font-size:12px;opacity:.85;margin-top:8px;">Wydawanie trwa · do końca</div>
+        <div class="countdown">${fmtClock(endMs - nowMs)}</div>`;
+    } else if (next) {
+      const startMs = toDayMs(next.start, now);
+      mainHtml = `
+        <div style="font-weight:800;font-size:17px;">Najbliższy posiłek: ${next.name}</div>
+        <div style="font-size:13px;opacity:.85;">Dzisiaj · ${next.start}–${next.end}</div>
+        <div style="font-size:12px;opacity:.85;margin-top:8px;">Do rozpoczęcia wydawania</div>
+        <div class="countdown">${fmtClock(startMs - nowMs)}</div>`;
+    } else {
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tomorrowIso = getLocalIso(tomorrow);
+      const isTomorrowZjazd = zjazdy.some(z => z.dates.includes(tomorrowIso));
+      if (isTomorrowZjazd) {
+        const nextDayMeal = getMealsForDay(tomorrow.getDay())[0];
+        const startMs = toDayMs(nextDayMeal.start, tomorrow);
+        mainHtml = `
+          <div style="font-weight:800;font-size:17px;">Najbliższy posiłek: ${nextDayMeal.name} (jutro)</div>
+          <div style="font-size:13px;opacity:.85;">Jutro · ${nextDayMeal.start}–${nextDayMeal.end}</div>
+          <div style="font-size:12px;opacity:.85;margin-top:8px;">Do rozpoczęcia wydawania</div>
+          <div class="countdown">${fmtClock(startMs - nowMs)}</div>`;
+      } else {
+        mainHtml = `
+          <div style="font-weight:800;font-size:17px;">Stołówka</div>
+          <div style="font-size:13px;opacity:.85;margin-top:4px;">Wszystkie dzisiejsze posiłki zostały już wydane.</div>`;
+      }
+    }
+
+    const chipsHtml = meals.map(m => {
+      const sMs = toDayMs(m.start, now), eMs = toDayMs(m.end, now);
+      const cls = nowMs >= eMs ? "past" : ((active === m || next === m) ? "active" : "");
+      return `<span class="meal-chip ${cls}">${m.name} ${m.start}–${m.end}</span>`;
+    }).join("");
+
+    return `${mainHtml}<div class="meal-list">${chipsHtml}</div>`;
+  }
+
   function buildLiveHtml(classes) {
     const now = new Date(), nowMs = now.getTime();
     const today = classes.filter(c => c.data === getLocalIso(now)).sort((a, b) => a.od.localeCompare(b.od));
@@ -556,20 +667,13 @@
     return `<div class="status-box done-mode"><div class="status-header"><span class="status-tag">Zakończono na dziś</span><span class="status-timer">Koniec o ${today[today.length - 1].do}</span></div><div class="status-main-title">Wszystkie dzisiejsze zajęcia za Tobą</div><div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:100%"></div></div></div></div>`;
   }
 
-  function buildCanteenHtml() {
-    const now = new Date(), nowMs = now.getTime(), s = toTodayMs("13:00", now), e = toTodayMs("14:30", now);
-    if (nowMs >= s && nowMs < e) {
-      const rem = Math.floor((e - nowMs) / 1000);
-      return `<div style="font-size:12px;opacity:.85;margin-top:6px;">Wydawanie trwa · do końca</div><div class="countdown">${String(Math.floor(rem / 3600)).padStart(2, "0")}:${String(Math.floor((rem % 3600) / 60)).padStart(2, "0")}:${String(rem % 60).padStart(2, "0")}</div>`;
-    }
-    return `<div style="font-size:14px;font-weight:700;margin-top:8px;">Wydawanie w dni zjazdowe: 13:00–14:30</div>`;
-  }
-
   function updateLiveTick() {
     if (currentTab !== "start") return;
+    const classes = getFiltered();
+    const zjazdy = groupZjazdy(classes);
     const l = document.getElementById("live-status-widget"), c = document.getElementById("canteen-widget");
-    if (l) l.innerHTML = buildLiveHtml(getFiltered());
-    if (c) c.innerHTML = buildCanteenHtml();
+    if (l) l.innerHTML = buildLiveHtml(classes);
+    if (c) c.innerHTML = buildCanteenHtml(zjazdy);
   }
 
   /* --- RENDEROWANIE WIDOKÓW --- */
@@ -610,11 +714,7 @@
       <div class="section-title">Co mam teraz i co potem?</div>
       <div id="live-status-widget">${buildLiveHtml(classes)}</div>
       <div class="section-title">Stołówka</div>
-      <div class="card canteen-card">
-        <div style="font-weight:800;font-size:16px;">Obiad</div>
-        <div style="font-size:13px;opacity:.85;">Dzisiaj · 13:00–14:30</div>
-        <div id="canteen-widget">${buildCanteenHtml()}</div>
-      </div>
+      <div class="card canteen-card" id="canteen-widget">${buildCanteenHtml(zjazdy)}</div>
     ` : "";
 
     const zHtml = z ? `
