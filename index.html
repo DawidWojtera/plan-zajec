@@ -365,6 +365,34 @@
     return profilesConfig.find(p => p.id === userSel.profileId) || profilesConfig[0];
   }
 
+  /* --- STATYSTYKI (GOATCOUNTER) --- */
+  function sendStatEvent(eventName, title) {
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        clearInterval(timer);
+        window.goatcounter.count({ path: eventName, title: title, event: true });
+      } else if (++tries > 20) {
+        clearInterval(timer);
+      }
+    }, 500);
+  }
+
+  function trackUsage(includeMode = false) {
+    const prof = getActiveProfile();
+    sendStatEvent(
+      `profil-${prof.id}`,
+      `${cleanKierunek(prof.kierunek)} (${getDegreeBadge(getDegreeCode(prof))}) - ${prof.rocznik}`
+    );
+    if (includeMode) {
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      sendStatEvent(
+        isStandalone ? "tryb-pwa" : "tryb-przegladarka",
+        isStandalone ? "Aplikacja PWA" : "Przeglądarka"
+      );
+    }
+  }
+
   function setupPWA() {
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -478,6 +506,7 @@
     selectedZjazdIndex = null;
     document.getElementById("profile-modal").classList.remove("open");
     updateHeaderUI();
+    trackUsage(false);
     await loadScheduleData();
   }
 
@@ -871,11 +900,14 @@
     }
 
     updateHeaderUI();
+    trackUsage(true);
     await loadScheduleData();
     setInterval(updateLiveTick, 1000);
   }
 
   init();
 </script>
+<script data-goatcounter="https://plan-apol.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
