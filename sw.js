@@ -1,4 +1,4 @@
-const CACHE_NAME = "plan-apol-v1";
+const CACHE_NAME = "plan-apol-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
