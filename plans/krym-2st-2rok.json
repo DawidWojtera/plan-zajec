@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T09:01:03.698429+00:00",
+  "updatedAt": "2026-12-20T07:01:03.263716+00:00",
   "count": 179,
   "zajecia": [
     {
@@ -306,7 +306,7 @@
       "typ": "Warsztaty",
       "godziny": 2.0,
       "dydaktyk": "Sylwia Królicka",
-      "sala": "1A/213",
+      "sala": "2B/109",
       "temat": "2",
       "status": ""
     },
@@ -390,7 +390,7 @@
       "typ": "Warsztaty",
       "godziny": 2.0,
       "dydaktyk": "Sylwia Królicka",
-      "sala": "1A/213",
+      "sala": "2B/109",
       "temat": "2",
       "status": ""
     },
