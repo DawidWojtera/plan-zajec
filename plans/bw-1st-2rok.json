@@ -1,49 +1,7 @@
 {
-  "updatedAt": "2026-12-20T01:01:14.891890+00:00",
-  "count": 104,
+  "updatedAt": "2026-12-21T01:01:16.051532+00:00",
+  "count": 101,
   "zajecia": [
-    {
-      "idGrupa": 23699,
-      "grupa": "szbwpc2025_F+C wykładowa",
-      "data": "2026-12-06",
-      "od": "08:00",
-      "do": "11:30",
-      "przedmiot": "Prawo wykroczeń",
-      "typ": "Wykład",
-      "godziny": 4.0,
-      "dydaktyk": "dr Beata Chojnowska",
-      "sala": "6/303",
-      "temat": "5,6",
-      "status": "zastępstwo"
-    },
-    {
-      "idGrupa": 23699,
-      "grupa": "szbwpc2025_F+C wykładowa",
-      "data": "2026-12-06",
-      "od": "11:40",
-      "do": "13:20",
-      "przedmiot": "Kształtowanie bezpiecznych przestrzeni",
-      "typ": "Wykład",
-      "godziny": 2.0,
-      "dydaktyk": "dr hab. Andrzej Urban",
-      "sala": "2A/100",
-      "temat": "1",
-      "status": ""
-    },
-    {
-      "idGrupa": 23699,
-      "grupa": "szbwpc2025_F+C wykładowa",
-      "data": "2026-12-06",
-      "od": "14:20",
-      "do": "16:55",
-      "przedmiot": "Kształtowanie bezpiecznych przestrzeni",
-      "typ": "Wykład",
-      "godziny": 3.0,
-      "dydaktyk": "dr hab. Andrzej Urban",
-      "sala": "2A/100",
-      "temat": "2,3",
-      "status": ""
-    },
     {
       "idGrupa": 23700,
       "grupa": "szbwp2025_F1",
