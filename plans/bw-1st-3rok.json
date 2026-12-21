@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:24:50.019040+00:00",
+  "updatedAt": "2026-12-21T17:01:18.145413+00:00",
   "count": 142,
   "zajecia": [
     {
@@ -1039,20 +1039,6 @@
       "status": ""
     },
     {
-      "idGrupa": 24665,
-      "grupa": "KiDOwKBFP_szbwpc2024_F1+C",
-      "data": "2026-12-10",
-      "od": "16:10",
-      "do": "19:40",
-      "przedmiot": "Konwoje i doprowadzenie osób w kontekście bezpieczeństwa funkcjonariuszy Policji",
-      "typ": "Ćwiczenia - KNO",
-      "godziny": 4.0,
-      "dydaktyk": "Przemysław Jarocki",
-      "sala": "KNO / Online",
-      "temat": "3",
-      "status": ""
-    },
-    {
       "idGrupa": 24666,
       "grupa": "KiDOwKBFP_szbwpc2024_F2+C",
       "data": "2026-12-10",
@@ -1067,8 +1053,22 @@
       "status": ""
     },
     {
-      "idGrupa": 22332,
-      "grupa": "szbwp2024_F1+C",
+      "idGrupa": 24665,
+      "grupa": "KiDOwKBFP_szbwpc2024_F1+C",
+      "data": "2026-12-10",
+      "od": "16:10",
+      "do": "19:40",
+      "przedmiot": "Konwoje i doprowadzenie osób w kontekście bezpieczeństwa funkcjonariuszy Policji",
+      "typ": "Ćwiczenia - KNO",
+      "godziny": 4.0,
+      "dydaktyk": "Przemysław Jarocki",
+      "sala": "KNO / Online",
+      "temat": "3",
+      "status": ""
+    },
+    {
+      "idGrupa": 22333,
+      "grupa": "szbwp2024_F2+C",
       "data": "2026-12-10",
       "od": "16:10",
       "do": "20:35",
@@ -1081,8 +1081,8 @@
       "status": ""
     },
     {
-      "idGrupa": 22333,
-      "grupa": "szbwp2024_F2+C",
+      "idGrupa": 22332,
+      "grupa": "szbwp2024_F1+C",
       "data": "2026-12-10",
       "od": "16:10",
       "do": "20:35",
@@ -1123,8 +1123,8 @@
       "status": ""
     },
     {
-      "idGrupa": 22332,
-      "grupa": "szbwp2024_F1+C",
+      "idGrupa": 22333,
+      "grupa": "szbwp2024_F2+C",
       "data": "2026-12-11",
       "od": "16:10",
       "do": "19:40",
@@ -1137,8 +1137,8 @@
       "status": ""
     },
     {
-      "idGrupa": 22333,
-      "grupa": "szbwp2024_F2+C",
+      "idGrupa": 22332,
+      "grupa": "szbwp2024_F1+C",
       "data": "2026-12-11",
       "od": "16:10",
       "do": "19:40",
@@ -1403,8 +1403,8 @@
       "status": ""
     },
     {
-      "idGrupa": 24665,
-      "grupa": "KiDOwKBFP_szbwpc2024_F1+C",
+      "idGrupa": 24666,
+      "grupa": "KiDOwKBFP_szbwpc2024_F2+C",
       "data": "2027-01-07",
       "od": "16:10",
       "do": "19:40",
@@ -1417,8 +1417,8 @@
       "status": ""
     },
     {
-      "idGrupa": 24666,
-      "grupa": "KiDOwKBFP_szbwpc2024_F2+C",
+      "idGrupa": 24665,
+      "grupa": "KiDOwKBFP_szbwpc2024_F1+C",
       "data": "2027-01-07",
       "od": "16:10",
       "do": "19:40",
