@@ -52,6 +52,8 @@
     .status-box.done-mode .status-tag { color: var(--success); }
     .status-timer { font-size: 12px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
     .status-main-title { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
+    .inblock-break { margin-top: 9px; padding: 7px 10px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .inblock-break.is-break-now { background: rgba(217, 119, 6, 0.14); color: var(--warning); font-weight: 700; }
     .progress-wrap { margin-top: 12px; }
     .progress-track { width: 100%; height: 10px; background: var(--track); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.5s ease; }
@@ -106,6 +108,9 @@
     .card-live-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
     .card-live-track { width: 100%; height: 7px; background: var(--track); border-radius: 999px; overflow: hidden; }
     .card-live-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.5s ease; }
+    .card-live-break { margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .card-live-break.is-break-now { color: var(--warning); font-weight: 700; }
+    .card-live-break:empty { display: none; }
 
     .lesson-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .lesson-meta { font-size: 12px; color: var(--muted); }
@@ -333,6 +338,23 @@
     { match: "wiatr", room: "Nie podano", hours: "Do uzgodnienia", email: "m.wiatr@apol.edu.pl", phone: "" }
   ];
 
+  /* Przerwy między godzinami lekcyjnymi APol (po 7. godz. przerwa trwa 5 min) */
+  const BELL_BREAKS = [
+    { start: "08:45", end: "08:55" },
+    { start: "09:40", end: "09:50" },
+    { start: "10:35", end: "10:45" },
+    { start: "11:30", end: "11:40" },
+    { start: "12:25", end: "12:35" },
+    { start: "13:20", end: "13:30" },
+    { start: "14:15", end: "14:20" },
+    { start: "15:05", end: "15:15" },
+    { start: "16:00", end: "16:10" },
+    { start: "16:55", end: "17:05" },
+    { start: "17:50", end: "18:00" },
+    { start: "18:45", end: "18:55" },
+    { start: "19:40", end: "19:50" }
+  ];
+
   let profilesConfig = FALLBACK_CONFIG;
   let userSel = { profileId: "krym-2st-1rok", grupa: "F-4", jezyk: "NIEM1" };
   let allClasses = [];
@@ -380,6 +402,28 @@
     return profilesConfig.find(p => p.id === userSel.profileId) || profilesConfig[0];
   }
 
+  function getInBlockBreakInfo(blockStartMs, blockEndMs, now = new Date()) {
+    const nowMs = now.getTime();
+    const inner = BELL_BREAKS
+      .map(b => ({ start: b.start, end: b.end, sMs: toDayMs(b.start, now), eMs: toDayMs(b.end, now) }))
+      .filter(b => b.sMs > blockStartMs && b.eMs < blockEndMs);
+    if (!inner.length) return null;
+
+    const active = inner.find(b => nowMs >= b.sMs && nowMs < b.eMs);
+    if (active) return { type: "during", start: active.start, end: active.end, remMs: active.eMs - nowMs };
+
+    const next = inner.find(b => b.sMs > nowMs);
+    if (next) return { type: "upcoming", start: next.start, end: next.end, inMs: next.sMs - nowMs };
+
+    return null;
+  }
+
+  function formatCardBreakText(brk) {
+    if (!brk) return "";
+    if (brk.type === "during") return `☕ Trwa przerwa (${brk.start}–${brk.end}) · powrót za ${fmtDur(brk.remMs)}`;
+    return `☕ Najbliższa przerwa: ${brk.start}–${brk.end} (za ${fmtDur(brk.inMs)})`;
+  }
+
   function getLessonState(c, now = new Date()) {
     if (c.data !== getLocalIso(now)) return { state: "normal" };
     const nowMs = now.getTime();
@@ -391,7 +435,8 @@
         pct: Math.min(100, Math.max(0, ((nowMs - startMs) / (endMs - startMs)) * 100)),
         remMs: endMs - nowMs,
         startMs,
-        endMs
+        endMs,
+        breakInfo: getInBlockBreakInfo(startMs, endMs, now)
       };
     }
     if (nowMs >= endMs) return { state: "past" };
@@ -703,11 +748,22 @@
       const cur = today[curIdx], next = today[curIdx + 1];
       const s = toTodayMs(cur.od, now), e = toTodayMs(cur.do, now);
       const pct = Math.min(100, Math.max(0, ((nowMs - s) / (e - s)) * 100));
+      const brk = getInBlockBreakInfo(s, e, now);
+      const isBreakNow = brk && brk.type === "during";
+      const breakBanner = brk
+        ? (isBreakNow
+            ? `<div class="inblock-break is-break-now">☕ Przerwa śródblokowa (${brk.start}–${brk.end}) · do końca bloku: <strong>${fmtDur(e - nowMs)}</strong></div>`
+            : `<div class="inblock-break">☕ Najbliższa przerwa: <strong>${brk.start}–${brk.end}</strong> (za ${fmtDur(brk.inMs)})</div>`)
+        : "";
       return `
-        <div class="status-box">
-          <div class="status-header"><span class="status-tag">Trwają zajęcia</span><span class="status-timer">Pozostało: ${fmtDur(e - nowMs)}</span></div>
+        <div class="status-box ${isBreakNow ? "break-mode" : ""}">
+          <div class="status-header">
+            <span class="status-tag">${isBreakNow ? "Przerwa w trakcie bloku" : "Trwają zajęcia"}</span>
+            <span class="status-timer">${isBreakNow ? `Powrót za: ${fmtDur(brk.remMs)}` : `Pozostało: ${fmtDur(e - nowMs)}`}</span>
+          </div>
           <div class="status-main-title">${cur.przedmiot}</div>
           <div class="lesson-meta">${cur.typ} · Sala ${cur.sala} · ${cur.dydaktyk}</div>
+          ${breakBanner}
           <div class="progress-wrap">
             <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(2)}%"></div></div>
             <div class="progress-labels"><span>${cur.od}</span><span>${Math.round(pct)}%</span><span>${cur.do}</span></div>
@@ -767,9 +823,15 @@
         const fill = el.querySelector(".card-live-fill");
         const pctEl = el.querySelector(".card-live-pct");
         const remEl = el.querySelector(".card-live-rem");
+        const brkEl = el.querySelector(".card-live-break");
         if (fill) fill.style.width = `${pct.toFixed(2)}%`;
         if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
         if (remEl) remEl.textContent = `Pozostało: ${fmtDur(e - nowMs)}`;
+        if (brkEl) {
+          const brk = getInBlockBreakInfo(s, e, now);
+          brkEl.classList.toggle("is-break-now", brk?.type === "during");
+          brkEl.textContent = formatCardBreakText(brk);
+        }
       });
     }
   }
@@ -790,6 +852,7 @@
           <span class="card-live-pct">${Math.round(st.pct)}%</span>
         </div>
         <div class="card-live-track"><div class="card-live-fill" style="width:${st.pct.toFixed(2)}%"></div></div>
+        <div class="card-live-break ${st.breakInfo?.type === "during" ? "is-break-now" : ""}">${formatCardBreakText(st.breakInfo)}</div>
       </div>` : "";
 
     return `
@@ -838,13 +901,15 @@
     ` : "";
 
     const zHtml = z ? `
-      <div class="section-title">Twój kolejny zjazd</div>
-      <div class="card zjazd-banner">
-        <span class="badge-live">${z.dates.includes(todayIso) ? "W TRAKCIE" : "NADCHODZĄCY"}</span>
-        <div style="font-size:11px;opacity:.85;font-weight:700;">ZJAZD ${idx + 1} Z ${zjazdy.length}</div>
-        <div style="font-size:22px;font-weight:800;margin:4px 0;">${fmtShort(z.dates[0])} – ${fmtShort(z.dates[z.dates.length - 1])}</div>
-        <div style="font-size:12px;opacity:.9;">${z.items.length} wpisów w planie</div>
-      </div>
+      ${isZjazdToday
+        ? `<div class="section-title">Plan zjazdu (${idx + 1} z ${zjazdy.length})</div>`
+        : `<div class="section-title">Twój kolejny zjazd</div>
+           <div class="card zjazd-banner">
+             <span class="badge-live">NADCHODZĄCY</span>
+             <div style="font-size:11px;opacity:.85;font-weight:700;">ZJAZD ${idx + 1} Z ${zjazdy.length}</div>
+             <div style="font-size:22px;font-weight:800;margin:4px 0;">${fmtShort(z.dates[0])} – ${fmtShort(z.dates[z.dates.length - 1])}</div>
+             <div style="font-size:12px;opacity:.9;">${z.items.length} wpisów w planie</div>
+           </div>`}
       ${renderDays(z)}
     ` : `<div class="card">Brak zajęć w planie dla wybranej grupy.</div>`;
 
