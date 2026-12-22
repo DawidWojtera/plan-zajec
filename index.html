@@ -635,8 +635,15 @@
       const isLang = /język/i.test(`${c.typ || ""} ${c.przedmiot || ""}`);
       if (isLang) {
         if (!userSel.jezyk) return true;
+        if (lObj && lObj.wzorzec) return gNorm.includes(norm(lObj.wzorzec));
+
+        const langDiv = lObj && (lObj.kod.match(/\(gr\.\s*([CF])\)/i) || [])[1]?.toUpperCase();
+        if (langDiv === "F" && /\bZZBC\b|\bGR\s*C\b/.test(gNorm)) return false;
+        if (langDiv === "C" && /\bZZBF\b|\bGR\s*F\b/.test(gNorm)) return false;
+
+        const baseCode = norm((lObj ? lObj.kod : userSel.jezyk).replace(/\(.*?\)/g, ""));
         const matchTeacher = lObj && lObj.lektor && (c.dydaktyk || "").includes(lObj.lektor);
-        const matchCode = gNorm.includes(norm(userSel.jezyk));
+        const matchCode = baseCode && new RegExp(`(?:^|\\s)${baseCode.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:$|\\s)`).test(gNorm);
         return matchTeacher || matchCode;
       }
       if (!targetWzorzec) return true;
