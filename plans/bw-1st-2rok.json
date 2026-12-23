@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T14:24:47.743285+00:00",
+  "updatedAt": "2026-12-23T11:01:10.081553+00:00",
   "count": 142,
   "zajecia": [
     {
@@ -1677,10 +1677,10 @@
       "przedmiot": "Przeciwdziałanie korupcji",
       "typ": "Ćwiczenia",
       "godziny": 2.0,
-      "dydaktyk": "Mariusz Zagrobelny",
+      "dydaktyk": "Joanna Burakiewicz",
       "sala": "PCA-B/103",
       "temat": "2",
-      "status": ""
+      "status": "zastępstwo"
     },
     {
       "idGrupa": 24136,
