@@ -295,15 +295,18 @@ textarea:focus{outline:none;border-color:var(--green)}
 :root[data-accent=amber]{--amber:#047857;--gold:#d1fae5;--bar-lang:#10b981}
 :root[data-mode=dark][data-accent=amber]{--amber:#34d399;--gold:#0f3b2e;--bar-lang:#10b981}
 
-/* v2.2.6: Gradientowe tła kart zajęć w stylu v1 (dopasowane do wszystkich 6 motywów i trybu jasnego/ciemnego) */
+/* v2.2.7: Wyraźne gradientowe tła kart zajęć w stylu v1 (wszystkie 6 motywów, tryb jasny i ciemny) */
 .lesson{
-  background:linear-gradient(105deg,var(--surface) 0%,var(--surface) 42%,color-mix(in srgb,var(--bar) 14%,var(--surface)) 100%);
-  border-color:color-mix(in srgb,var(--bar) 24%,var(--line));
+  background:linear-gradient(95deg,var(--surface) 0%,color-mix(in srgb,var(--bar) 12%,var(--surface)) 52%,color-mix(in srgb,var(--bar) 24%,var(--surface)) 100%);
+  border-color:color-mix(in srgb,var(--bar) 35%,var(--line));
 }
 :root[data-mode=dark] .lesson{
-  background:linear-gradient(105deg,var(--surface) 0%,color-mix(in srgb,var(--bar) 8%,var(--surface)) 45%,color-mix(in srgb,var(--bar) 24%,var(--surface)) 100%);
-  border-color:color-mix(in srgb,var(--bar) 32%,var(--line));
+  background:linear-gradient(95deg,color-mix(in srgb,var(--bar) 10%,var(--surface)) 0%,color-mix(in srgb,var(--bar) 26%,var(--surface)) 55%,color-mix(in srgb,var(--bar) 42%,var(--surface)) 100%);
+  border-color:color-mix(in srgb,var(--bar) 48%,var(--line));
 }
 .lesson:hover{
-  border-color:color-mix(in srgb,var(--bar) 52%,var(--line));
+  border-color:color-mix(in srgb,var(--bar) 72%,var(--line));
+}
+.lesson.live{
+  border-color:var(--green);
 }
