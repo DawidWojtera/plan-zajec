@@ -1,48 +1,45 @@
-const CACHE_NAME = "plan-apol-v6";
-const CORE_ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./kierunki.json",
-  "./icon-192.png",
-  "./icon-512.png"
-];
-
-self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener("activate", event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
-
-  const cleanUrl = url.origin + url.pathname;
-  event.respondWith(
-    fetch(event.request)
-      .then(response => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(cleanUrl, clone));
-        }
-        return response;
-      })
-      .catch(() =>
-        caches.match(cleanUrl).then(cached =>
-          cached || (event.request.mode === "navigate" ? caches.match("./index.html") : undefined)
-        )
-      )
-  );
+'use strict';
+// Zmiana numeru po zmianie plików strony. Dane mają osobną pamięć.
+const prefix='apol-v2:'+self.registration.scope+':';
+const CACHE_NAME = prefix+'ui-2.2.6-gradient-kart';
+const DATA = prefix+'plans';
+const CORE = ['./index.html','./style.css','./icons.js','./core.js','./app.js','./manifest.json',
+  './icon-192.png','./icon-512.png','./assets/400.woff','./assets/700.woff','./assets/jezioro.webp','./wykladowcy.json'];
+const base = self.registration.scope;
+const clean = name=>new URL(name,base).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const cache=await caches.open(CACHE_NAME);
+  await cache.addAll(CORE.map(p=>new Request(clean(p),{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+  await Promise.all((await caches.keys()).filter(k=>k.startsWith(prefix+'ui-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET'||!e.request.url.startsWith(base))return;
+  const u=new URL(e.request.url),key=u.origin+u.pathname;
+  if(e.request.mode==='navigate'&&(key===base||key===clean('index.html'))){
+    e.respondWith(caches.open(CACHE_NAME).then(async c=>(await c.match(clean('index.html')))||fetch(e.request)));
+    return;
+  }
+  if(CORE.some(name=>clean(name)===key)){
+    e.respondWith(caches.open(CACHE_NAME).then(async c=>(await c.match(key))||fetch(e.request)));
+    return;
+  }
+  // Zapamiętuj tylko sprawdzoną strukturę. Status zawsze pochodzi z sieci.
+  if(!/^data\/[a-z0-9-]+\.json$/.test(key.slice(base.length))||key===clean('data/status.json'))return;
+  e.respondWith((async()=>{
+    const c=await caches.open(DATA);
+    try{
+      const res=await fetch(e.request);
+      if(!res.ok)throw Error('HTTP '+res.status);
+      const value=await res.clone().json();
+      if(!(key===clean('data/profiles.json')?Array.isArray(value):Array.isArray(value.zajecia)&&value.updatedAt))throw Error('JSON');
+      await c.put(key,res.clone()).catch(()=>{});
+      return res;
+    } catch {
+      return (await c.match(key))||Response.error();
+    }
+  })());
 });
